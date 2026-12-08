@@ -1,6 +1,0 @@
-jupyterlab
-notebook
-numpy
-scipy
-sympy
-matplotlib

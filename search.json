@@ -4,7 +4,14 @@
     "href": "opt/opt_B1_intro.html",
     "title": "Introduction to Optimisation",
     "section": "",
-    "text": ":::"
+    "text": "Welcome to this self-guided notebook on numerical optimisation. In this tutorial, you will explore:"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#how-to-use-this-notebook",
+    "href": "opt/opt_B1_intro.html#how-to-use-this-notebook",
+    "title": "Introduction to Optimisation",
+    "section": "How to use this notebook:",
+    "text": "How to use this notebook:\n\nRead each explanation carefully.\nComplete the code cells where you see # YOUR CODE HERE or missing values.\nRun the cells to check if your implementation produces the correct outputs and plots.\n\n\n\n\n\n\n\n:::"
   },
   {
     "objectID": "opt/opt_B1_intro.html#revision-history",

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>opt_b1_intro</title>
+<title>Introduction to Optimisation</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -155,7 +155,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Introduction to Optimisation</li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -188,14 +188,27 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Introduction to Optimisation</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<p><a href="https://colab.research.google.com/github/LBORO-AACME/optimisation/blob/main/opt/opt_B1_intro.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a></p>
-<section id="introduction-to-optimisation" class="level1">
-<h1>Introduction to Optimisation</h1>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
 <p>Welcome to this self-guided notebook on numerical optimisation. In this tutorial, you will explore:</p>
 <ul>
 <li>Visualising a simple dataset</li>
@@ -210,7 +223,7 @@ window.Quarto = {
 <li>Complete the code cells where you see <code># YOUR CODE HERE</code> or missing values.</li>
 <li>Run the cells to check if your implementation produces the correct outputs and plots.</li>
 </ul>
-<div id="cell-3" class="cell" data-trusted="true" data-tags="[]" data-editable="true">
+<div id="cell-2" class="cell" data-trusted="true" data-tags="[]" data-editable="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scipy.optimize <span class="im">as</span> opt</span>
@@ -259,7 +272,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<div id="cell-5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:35}}" data-outputid="c129670d-cd3e-4f5d-e096-23a9a93ab274" data-trusted="true">
+<div id="cell-4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:35}}" data-outputid="c129670d-cd3e-4f5d-e096-23a9a93ab274" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>datetime.today().strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="33">
@@ -271,7 +284,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="data-types">Data Types</h2>
 <p>This is a quick demonstration of the Python data types.</p>
 <p>Note how the display is pretty clear, except for strings, which by design can be anything.</p>
-<div id="cell-7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;@deathbeds/jupyterlab-fonts&quot;,&quot;value&quot;:{&quot;styles&quot;:{&quot;&quot;:{&quot;body[data-jp-deck-mode='presenting'] &amp;&quot;:{&quot;zoom&quot;:null}}}}}" data-outputid="b2a66d88-fbf0-4608-a782-41a83e639b6c" data-trusted="true">
+<div id="cell-6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;@deathbeds/jupyterlab-fonts&quot;,&quot;value&quot;:{&quot;styles&quot;:{&quot;&quot;:{&quot;body[data-jp-deck-mode='presenting'] &amp;&quot;:{&quot;zoom&quot;:null}}}}}" data-outputid="b2a66d88-fbf0-4608-a782-41a83e639b6c" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">1</span>)        <span class="co"># integer</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">1.</span>)       <span class="co"># float</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"1 Text"</span>) <span class="co"># string</span></span>
@@ -291,7 +304,7 @@ window.Quarto = {
 <section id="arrays" class="level2">
 <h2 class="anchored" data-anchor-id="arrays">Arrays</h2>
 <p>Arrays are not a native datatype, they come from NumPy.</p>
-<div id="cell-9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="791156c3-8158-4851-b172-79f12fae7bd9" data-trusted="true">
+<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="791156c3-8158-4851-b172-79f12fae7bd9" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise: Complete the arrays below to represent a 1D vector, a 2D matrix, and a 3D tensor.</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>vector <span class="op">=</span> np.array([<span class="dv">1</span>])</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>matrix <span class="op">=</span> np.array([[<span class="dv">1</span>]])</span>
@@ -310,7 +323,7 @@ Tensor: [[[1]]]</code></pre>
 <section id="indexing" class="level2">
 <h2 class="anchored" data-anchor-id="indexing">Indexing</h2>
 <p>Indexing is done with [], and starts from 0.</p>
-<div id="cell-11" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="53b9ffe2-a120-4b64-e2a9-bc452f00c2d5" data-trusted="true">
+<div id="cell-10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="53b9ffe2-a120-4b64-e2a9-bc452f00c2d5" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">2</span>], [<span class="dv">3</span>, <span class="dv">4</span>]])</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Matrix A:</span><span class="ch">\n</span><span class="st">"</span>, A)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -337,7 +350,7 @@ First row: [1 2]</code></pre>
 <h2 class="anchored" data-anchor-id="functions">Functions</h2>
 <p>Functions are defined using def.</p>
 <p>Note how indentation is used to define blocks. It is not just used for readability.</p>
-<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="325e9ea8-0d6b-42a8-f4fa-f059115db500" data-trusted="true">
+<div id="cell-12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="325e9ea8-0d6b-42a8-f4fa-f059115db500" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise: Define a function named 'double' that takes a parameter 'a' and returns 2 * a</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> double(a):</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># YOUR CODE HERE</span></span>
@@ -352,7 +365,7 @@ First row: [1 2]</code></pre>
 <section id="section-1-the-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="section-1-the-dataset">Section 1: The Dataset</h2>
 <p>Let’s define the independent variable vector <span class="math inline">\(p\)</span> and the target observations <span class="math inline">\(j\)</span> to start our optimisation journey.</p>
-<div id="cell-15" class="cell" data-trusted="true" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="50038a59-d5e4-40c5-b8af-a9e3462c84bf">
+<div id="cell-14" class="cell" data-trusted="true" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="50038a59-d5e4-40c5-b8af-a9e3462c84bf">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Let's load the measurement dataset</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> np.array([<span class="op">-</span><span class="fl">2.</span>, <span class="op">-</span><span class="fl">1.</span>, <span class="fl">0.</span>, <span class="fl">1.</span>, <span class="fl">2.</span>])</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>j <span class="op">=</span> np.array([<span class="fl">36.</span>, <span class="fl">14.</span>, <span class="fl">4.</span>, <span class="op">-</span><span class="fl">8.</span>, <span class="fl">8.</span>])</span>
@@ -367,7 +380,7 @@ j: [36. 14.  4. -8.  8.]</code></pre>
 <section id="exercise-1-plotting-the-raw-data" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-1-plotting-the-raw-data">Exercise 1: Plotting the Raw Data</h3>
 <p>Before fitting a model, it is crucial to inspect your data. Complete the code below to produce a scatter plot of <span class="math inline">\(j\)</span> versus <span class="math inline">\(p\)</span> with proper axes labels.</p>
-<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:564}}" data-outputid="d1aa8abf-1709-47a7-e278-8e79a698b2bd" data-trusted="true">
+<div id="cell-16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:564}}" data-outputid="d1aa8abf-1709-47a7-e278-8e79a698b2bd" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise: Use plt.scatter to plot the 'p' array on the x-axis and 'j' array on the y-axis</span></span>
@@ -395,7 +408,7 @@ j: [36. 14.  4. -8.  8.]</code></pre>
 <h2 class="anchored" data-anchor-id="section-2-quadratic-fitting">Section 2: Quadratic Fitting</h2>
 <p>We will fit a quadratic model to the dataset: <span class="math display">\[ f(p) = a p^2 + b p + c \]</span></p>
 <p>To find the optimal parameters <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span>, we can perform a least-squares polynomial fit using <code>np.polyfit()</code>.</p>
-<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="e01d3ae5-ea7c-4650-dbff-95294ec95bd9" data-trusted="true">
+<div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="e01d3ae5-ea7c-4650-dbff-95294ec95bd9" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise: Complete the call to np.polyfit to obtain coefficients for a 2nd-degree polynomial (quadratic)</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Hint: the third argument specifies the degree</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>a, b, c <span class="op">=</span> np.polyfit(p, j, <span class="dv">2</span>)</span>
@@ -413,7 +426,7 @@ j: [36. 14.  4. -8.  8.]</code></pre>
 <section id="exercise-2-visualise-the-model" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-2-visualise-the-model">Exercise 2: Visualise the Model</h3>
 <p>Let’s plot the continuous model alongside our raw observations to evaluate how well it fits.</p>
-<div id="cell-21" class="cell" data-trusted="true" data-tags="[]" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:564}}" data-outputid="226a857c-118c-44fc-e2a6-efce87db216c">
+<div id="cell-20" class="cell" data-trusted="true" data-tags="[]" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:564}}" data-outputid="226a857c-118c-44fc-e2a6-efce87db216c">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate 100 dense points between -2.5 and 2.5 for a smooth line</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>p_dense <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">2.5</span>, <span class="fl">2.5</span>, <span class="dv">100</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -444,7 +457,7 @@ j: [36. 14.  4. -8.  8.]</code></pre>
 <h2 class="anchored" data-anchor-id="section-3-optimization-via-derivatives-analytical">Section 3: Optimization via Derivatives (Analytical)</h2>
 <p>To locate the minimum value of our quadratic function analytically, we find the point where the first derivative is zero: <span class="math display">\[ \frac{df}{dp} = 2 a p + b = 0 \]</span></p>
 <p>Let’s define this derivative function.</p>
-<div id="cell-23" class="cell" data-trusted="true">
+<div id="cell-22" class="cell" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise: Define the analytical derivative df/dp</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> df(p):</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># YOUR CODE HERE</span></span>
@@ -455,7 +468,7 @@ j: [36. 14.  4. -8.  8.]</code></pre>
 <h2 class="anchored" data-anchor-id="section-4-root-finding-via-bisection">Section 4: Root-Finding via Bisection</h2>
 <p>The <strong>Bisection Method</strong> is a robust root-finding algorithm. It works by repeatedly bisecting an interval and selecting the subinterval in which the root must lie.</p>
 <p>We will use SciPy’s built-in <code>bisect</code> function to find the root of the derivative <span class="math inline">\(df/dp = 0\)</span> in the interval <span class="math inline">\([-2, 2]\)</span>.</p>
-<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="787237fc-5567-4266-d1c3-9804fc5a0819" data-trusted="true">
+<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="787237fc-5567-4266-d1c3-9804fc5a0819" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise: Find the root of df on the interval [-2.0, 2.0] using bisect</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>optimal_p_bisect <span class="op">=</span> bisect(df, <span class="op">-</span><span class="fl">2.0</span>, <span class="fl">2.0</span>)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Optimal p (Bisection):"</span>, optimal_p_bisect)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -467,7 +480,7 @@ j: [36. 14.  4. -8.  8.]</code></pre>
 <h3 class="anchored" data-anchor-id="exercise-3-lambda-expressions">Exercise 3: Lambda Expressions</h3>
 <p>Instead of defining a complete function block with <code>def</code>, we can define an in-line anonymous function using <code>lambda</code> in Python.</p>
 <p>Complete the bisection call using a lambda function that evaluates <span class="math inline">\(2ap + b\)</span> directly.</p>
-<div id="cell-27" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="5b17c9b6-eaf8-4778-d4f1-908571706eb1" data-trusted="true">
+<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="5b17c9b6-eaf8-4778-d4f1-908571706eb1" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise: Use a lambda function to compute the derivative inside the bisect method</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Hint: lambda x: ...</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>optimal_p_lambda <span class="op">=</span> bisect(<span class="kw">lambda</span> x: <span class="dv">2</span> <span class="op">*</span> a <span class="op">*</span> x <span class="op">+</span> b, <span class="op">-</span><span class="fl">2.0</span>, <span class="fl">2.0</span>)</span>
@@ -480,7 +493,7 @@ j: [36. 14.  4. -8.  8.]</code></pre>
 <section id="tracking-the-solver-steps" class="level3">
 <h3 class="anchored" data-anchor-id="tracking-the-solver-steps">Tracking the Solver Steps</h3>
 <p>Let’s inspect how the bisection method zooms in on the optimal parameter step-by-step. Run the cell below to print the evaluated points.</p>
-<div id="cell-29" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="ea5b103c-866d-4b05-ea7c-408421382a44" data-trusted="true">
+<div id="cell-28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="ea5b103c-866d-4b05-ea7c-408421382a44" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> printreturn(a,b):</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">print</span>(<span class="ss">f"Evaluating: f(</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">)=</span><span class="sc">{</span>b<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> b</span>
@@ -541,7 +554,7 @@ Evaluating: f(0.7378378378361958)=-1.736477628355715e-11</code></pre>
 <h2 class="anchored" data-anchor-id="section-5-direct-function-optimisation">Section 5: Direct Function Optimisation</h2>
 <p>Often, calculating the analytical derivative is difficult or impossible. In these cases, we can use numerical optimization solvers directly on the objective function <span class="math inline">\(f(p)\)</span>.</p>
 <p>We will use SciPy’s general-purpose solver, <code>minimize()</code>.</p>
-<div id="cell-31" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="39ad776d-6c61-4334-d52d-6d801934e806" data-trusted="true">
+<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="39ad776d-6c61-4334-d52d-6d801934e806" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise: Call scipy.optimize.minimize on the objective function 'f', starting with an initial guess of 0</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize(f, <span class="dv">0</span>)</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -568,7 +581,7 @@ Optimal value (float scalar): 0.7378378324259234</code></pre>
 <section id="exercise-4-tracing-direct-minimization-evaluations" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-4-tracing-direct-minimization-evaluations">Exercise 4: Tracing direct minimization evaluations</h3>
 <p>Let’s run the direct optimization with printed output tracking to observe how many function evaluations the solver makes.</p>
-<div id="cell-33" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="429e9a1a-f067-4f69-fbe6-827d40637713" data-trusted="true">
+<div id="cell-32" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="429e9a1a-f067-4f69-fbe6-827d40637713" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise: Run the minimize solver, tracking evaluations with printreturn</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>minimize(<span class="kw">lambda</span> x : printreturn(x,f(x)), <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -599,7 +612,7 @@ Evaluating: f([0.73783785])=[-2.64899614]</code></pre>
 <p>For a 1D quadratic function <span class="math inline">\(f(x) = ax^2 + bx + c\)</span>, the second derivative (the Hessian matrix in higher dimensions) is: <span class="math display">\[ \frac{d^2f}{dx^2} = 2a \]</span></p>
 <p>The inverse Hessian at the optimum is therefore: <span class="math display">\[ H^{-1} = \frac{1}{2a} \]</span></p>
 <p>Compare the analytical <span class="math inline">\(1/(2a)\)</span> with the numerical inverse Hessian <code>hess_inv</code> returned by <code>minimize()</code> below.</p>
-<div id="cell-35" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="10dc56dc-dba8-4c35-f672-9f09d076422a" data-trusted="true">
+<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="10dc56dc-dba8-4c35-f672-9f09d076422a" data-trusted="true">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise: Print the analytical inverse Hessian and compare with res.hess_inv</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Analytical 1/(2a):"</span>, <span class="dv">1</span> <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> a))</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Solver's estimated inverse Hessian:</span><span class="ch">\n</span><span class="st">"</span>, res.hess_inv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -629,7 +642,6 @@ eyJjb250ZW50cyI6W119
 <script type="vfs-file">
 W10=
 </script>
-</section>
 </section>
 
 </main> <!-- /main -->

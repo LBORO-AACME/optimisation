@@ -1,5 +1,12 @@
 [
   {
+    "objectID": "opt/opt_B1_intro.html",
+    "href": "opt/opt_B1_intro.html",
+    "title": "Introduction to Optimisation",
+    "section": "",
+    "text": "Welcome to this self-guided notebook on numerical optimisation. In this tutorial, you will explore:"
+  },
+  {
     "objectID": "opt/opt_B1_intro.html#how-to-use-this-notebook",
     "href": "opt/opt_B1_intro.html#how-to-use-this-notebook",
     "title": "Introduction to Optimisation",

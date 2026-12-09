@@ -11,14 +11,14 @@
     "href": "opt/opt_B1_intro.html#how-to-use-this-notebook",
     "title": "Introduction to Optimisation",
     "section": "How to use this notebook:",
-    "text": "How to use this notebook:\n\nRead each explanation carefully.\nComplete the code cells where you see # YOUR CODE HERE or missing values.\nRun the cells to check if your implementation produces the correct outputs and plots.\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport scipy.optimize as opt\nimport pandas as pd"
+    "text": "How to use this notebook:\n\nRead each explanation carefully.\nComplete the code cells where you see # YOUR CODE HERE or missing values.\nRun the cells to check if your implementation produces the correct outputs and plots.\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport scipy.optimize as opt\nimport pandas as pd\nfrom datetime import datetime"
   },
   {
     "objectID": "opt/opt_B1_intro.html#revision-history",
     "href": "opt/opt_B1_intro.html#revision-history",
     "title": "Introduction to Optimisation",
     "section": "Revision History",
-    "text": "Revision History\n\n\n\nAspect\nValue\n\n\n\n\nOwner\nThomas Steffen\n\n\nLocation\ngithub\n\n\nConfidentiality\nPublic\n\n\n\n\n\n\nDate\nUpdate\n\n\n\n\n2026-01-11\ncreation\n\n\n2026-10-29\ntweaks\n\n\n\n\nfrom datetime import datetime\ndatetime.today().strftime('%Y-%m-%d')\n\n'2026-12-06'"
+    "text": "Revision History\n\n\n\nAspect\nValue\n\n\n\n\nOwner\nThomas Steffen\n\n\nLocation\ngithub\n\n\nConfidentiality\nPublic\n\n\n\n\n\n\nDate\nUpdate\n\n\n\n\n2026-01-11\ncreation\n\n\n2026-10-29\ntweaks\n\n\n\n\nstr(datetime.today())\n\n'2026-12-09 13:45:43.971120'"
   },
   {
     "objectID": "opt/opt_B1_intro.html#data-types",

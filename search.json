@@ -11,7 +11,7 @@
     "href": "opt/opt_B1_intro.html#how-to-use-this-notebook",
     "title": "Introduction to Optimisation",
     "section": "How to use this notebook:",
-    "text": "How to use this notebook:\n\nRead each explanation carefully.\nComplete the code cells where you see # YOUR CODE HERE or missing values.\nRun the cells to check if your implementation produces the correct outputs and plots.\n\n\n\n\n\n\n\n:::"
+    "text": "How to use this notebook:\n\nRead each explanation carefully.\nComplete the code cells where you see # YOUR CODE HERE or missing values.\nRun the cells to check if your implementation produces the correct outputs and plots.\n\n\n\n\n\n\n\n:::\n\nprint(3)"
   },
   {
     "objectID": "opt/opt_B1_intro.html#revision-history",

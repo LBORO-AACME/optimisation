@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7c8fb9297935fb1adb681091cdd57e65.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-972ff4b653dda3823e4ca8e4eb795c65.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -269,7 +269,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<div id="D0KM5vApq2pr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="9a8152cf-8cde-4222-b7e5-9bdb70bbe1ee" data-execution_count="1">
+<div id="D0KM5vApq2pr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="9a8152cf-8cde-4222-b7e5-9bdb70bbe1ee">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">str</span>(datetime.today())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
@@ -300,7 +300,7 @@ window.Quarto = {
 <section id="set-up-python" class="level2">
 <h2 class="anchored" data-anchor-id="set-up-python">Set-up Python</h2>
 <p>This code sets up our Python environment. Note that pymoo may not be installed, and we have to do that first.</p>
-<div id="9194755d-a1e2-4055-b449-802d26d2a785" class="cell" data-editable="true" data-tags="[]" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="6f9a2829-8e8c-458e-9462-4620b430eccb" data-execution_count="19">
+<div id="9194755d-a1e2-4055-b449-802d26d2a785" class="cell" data-editable="true" data-tags="[]" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="6f9a2829-8e8c-458e-9462-4620b430eccb">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sym</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -384,7 +384,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <p><span class="math display">\[\frac{d y_0}{dx} = y_1\]</span> <span class="math display">\[\frac{d y_1}{dx} = \frac{12 F (L - x)}{E b \cdot h(x)^3}\]</span></p>
 <p>With initial conditions at the clamped center (<span class="math inline">\(x=0\)</span>): <span class="math display">\[y_0(0) = 0, \quad y_1(0) = 0\]</span></p>
 <p>Now we can define this function in Python and solve it.</p>
-<div id="e0f43e89" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:1000}}" data-outputid="dd31b249-c195-4c80-b258-3069280df96d" data-execution_count="22">
+<div id="e0f43e89" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:1000}}" data-outputid="dd31b249-c195-4c80-b258-3069280df96d">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Engineering parameters</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> <span class="fl">210e9</span>       <span class="co"># Young's modulus for steel (Pa)</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="fl">0.05</span>        <span class="co"># Width of the leaf spring (m)</span></span>
@@ -446,13 +446,14 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot Thickness Profile</span></span>
 <span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
 <span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>plt.fill_between(sol.t, get_thickness(sol.t)<span class="op">*</span><span class="dv">1000</span><span class="op">/</span><span class="dv">2</span> <span class="op">+</span> sol.y[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">1000</span>, <span class="op">-</span>get_thickness(sol.t)<span class="op">*</span><span class="dv">1000</span><span class="op">/</span><span class="dv">2</span> <span class="op">+</span> sol.y[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">1000</span>, color<span class="op">=</span><span class="st">'gray'</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, label<span class="op">=</span><span class="st">'Spring Profile'</span>)</span>
-<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Thickness (mm)'</span>)</span>
-<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Leaf Spring Profile and Calculated Deflection under 3kN Load'</span>)</span>
-<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
-<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Maximum Deflection at Tip: </span><span class="sc">{</span>sol<span class="sc">.</span>y[<span class="dv">0</span>][<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss"> mm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>plt.plot(sol.t, sol.y[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">1000</span>, <span class="st">'b-'</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">'Deflection (w)'</span>)</span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Thickness (mm)'</span>)</span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Leaf Spring Profile and Calculated Deflection under 3kN Load'</span>)</span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Maximum Deflection at Tip: </span><span class="sc">{</span>sol<span class="sc">.</span>y[<span class="dv">0</span>][<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss"> mm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -485,7 +486,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <p>We start with the existing fuel tank example, defining two objectives, maximum volume and minimum material use, using <span class="math inline">\(h=2r\)</span>:</p>
 <p><span class="math display">\[ J_1(r) = -V(r) = -\pi r^2 2 r \]</span></p>
 <p><span class="math display">\[ J_2(r) = A(r) = 2\pi r 2 r + 2 \pi r^2 \]</span></p>
-<div id="sHHaJ099RqGu" class="cell" data-execution_count="3">
+<div id="sHHaJ099RqGu" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> V(r,h):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> np.pi <span class="op">*</span> (r<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> h</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -496,7 +497,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <section id="pareto-plot-of-the-fuel-tank" class="level2">
 <h2 class="anchored" data-anchor-id="pareto-plot-of-the-fuel-tank">Pareto plot of the fuel tank</h2>
 <p>Note that <span class="math inline">\(r\)</span> is a parameter. It can be annotated.</p>
-<div id="wI47cKefQulm" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="fd6a820a-b5b6-437b-8edb-aa06ee287a90" data-execution_count="4">
+<div id="wI47cKefQulm" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="fd6a820a-b5b6-437b-8edb-aa06ee287a90">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linspace(<span class="fl">0.1</span>, <span class="fl">2.0</span>, <span class="dv">500</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>J1 <span class="op">=</span> <span class="op">-</span>V(r, <span class="dv">2</span><span class="op">*</span>r)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>J2 <span class="op">=</span> A(r, <span class="dv">2</span><span class="op">*</span>r)</span>
@@ -528,7 +529,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <section id="wing-size-example" class="level2">
 <h2 class="anchored" data-anchor-id="wing-size-example">Wing size example</h2>
 <p>We pick up the wing size example, but we introduce a second objective which is the weight.</p>
-<div id="cn0o2Fb1PhUI" class="cell" data-execution_count="5">
+<div id="cn0o2Fb1PhUI" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>FB <span class="op">=</span> <span class="dv">10000</span> <span class="co"># Body weight in N</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># These are for a wing 1m x 1m:</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>kw <span class="op">=</span> <span class="dv">30</span>    <span class="co"># Wing weight</span></span>
@@ -547,7 +548,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <section id="wing-size-pareto-front" class="level2">
 <h2 class="anchored" data-anchor-id="wing-size-pareto-front">Wing size Pareto front</h2>
 <p>Note how easy it is to use arrays in Python - this is much easier than MATLAB. For this to work, you need to keep your variables separate. (Unlike the optimisation, which expects a vector, so an adaptor function is a good idea.)</p>
-<div id="y7d_122GnizC" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="48af6a59-b956-4869-b06a-02ca24e0d2ed" data-execution_count="6">
+<div id="y7d_122GnizC" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="48af6a59-b956-4869-b06a-02ca24e0d2ed">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>s_vals, c_vals <span class="op">=</span> np.mgrid[<span class="dv">12</span>:<span class="dv">40</span>:<span class="dv">1</span>, <span class="dv">2</span>:<span class="dv">6</span>:<span class="fl">0.1</span>]</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>Fw <span class="op">=</span> wing1(s_vals,c_vals)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>Fd <span class="op">=</span> wing2(s_vals,c_vals)</span>
@@ -585,7 +586,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <section id="evolutionary-strategies" class="level2">
 <h2 class="anchored" data-anchor-id="evolutionary-strategies">Evolutionary strategies</h2>
 <p>Enumeration is not very efficient, especially in higher dimensions. Evolutionary algorithms can usually provide a faster solution.</p>
-<div id="UcP7GUAoJtnF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="a14a1bb7-82f1-45a4-a223-15ad7eaac7ac" data-execution_count="7">
+<div id="UcP7GUAoJtnF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="a14a1bb7-82f1-45a4-a223-15ad7eaac7ac">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pymoo.core.problem <span class="im">import</span> ElementwiseProblem</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pymoo.algorithms.moo.nsga3 <span class="im">import</span> NSGA3</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pymoo.util.ref_dirs <span class="im">import</span> get_reference_directions</span>
@@ -666,7 +667,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <h2 class="anchored" data-anchor-id="pareto-optimal-paramaters">Pareto optimal paramaters</h2>
 <p>The analytical solution is</p>
 <p><span class="math display">\[ c^* = \frac{2}{3} \frac{k_1}{k_2} \frac{F_B^2}{s^{*3}} \]</span></p>
-<div id="Yq-Y6encV-TS" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="86731107-3d0d-4da7-f084-d5c37196a500" data-execution_count="8">
+<div id="Yq-Y6encV-TS" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="86731107-3d0d-4da7-f084-d5c37196a500">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>s_analytical <span class="op">=</span> np.linspace(<span class="dv">12</span>, <span class="dv">39</span>, <span class="dv">500</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>c_analytical <span class="op">=</span> (<span class="dv">2</span> <span class="op">*</span> k1 <span class="op">*</span> FB<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> (<span class="dv">3</span> <span class="op">*</span> k2 <span class="op">*</span> s_analytical<span class="op">**</span><span class="dv">3</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -690,7 +691,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <section id="numerical-solution" class="level2">
 <h2 class="anchored" data-anchor-id="numerical-solution">Numerical solution</h2>
 <p>Finally, numerical solutions are possible using several relative cost.</p>
-<div id="3Sm1stMDLrif" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="ae7c9a43-cfb0-4399-a0ef-192190049a94" data-execution_count="9">
+<div id="3Sm1stMDLrif" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="ae7c9a43-cfb0-4399-a0ef-192190049a94">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the scalarized objective function</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scalarized_objective(x, alpha):</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    s, c <span class="op">=</span> x[<span class="dv">0</span>], x[<span class="dv">1</span>]</span>
@@ -766,7 +767,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <p>and a scalarised total cost:</p>
 <p><span class="math display">\[ J = c_a J_a + c_b J_b \]</span></p>
 <p>All powers are in kW, costs in £/h.</p>
-<div id="d636667f-54f1-476c-b8c9-e48ac8dffdc9" class="cell" data-editable="true" data-tags="[]" data-execution_count="10">
+<div id="d636667f-54f1-476c-b8c9-e48ac8dffdc9" class="cell" data-editable="true" data-tags="[]">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Ja(P):</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">5</span> <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>P <span class="op">+</span> <span class="fl">0.008</span><span class="op">*</span>P<span class="op">**</span><span class="dv">2</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Jb(P):</span>
@@ -776,7 +777,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <section id="plot-the-cost-function" class="level2">
 <h2 class="anchored" data-anchor-id="plot-the-cost-function">Plot The Cost Function</h2>
 <p>Now, we want to plot this function.</p>
-<div id="2TGfZZv4c1zn" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="aea33263-b374-457a-e739-4b3402c11070" data-execution_count="11">
+<div id="2TGfZZv4c1zn" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="aea33263-b374-457a-e739-4b3402c11070">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Pa <span class="op">=</span> np.linspace(<span class="dv">0</span>,<span class="dv">100</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>Pb <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">30</span>,<span class="dv">100</span>)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>plt.plot(Pa,Ja(Pa),label<span class="op">=</span><span class="st">"Engine"</span>)</span>
@@ -800,7 +801,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <h2 class="anchored" data-anchor-id="scalarisation">Scalarisation</h2>
 <p>Let us assume that a kWh from fuel is 20p, and a kWh electric is 10p. Or maybe the electric is 40p or 80p? <span class="math display">\[ c_a = 0.2 \]</span> <span class="math display">\[ c_b = 0.1 \]</span></p>
 <p>We will look at <span class="math display">\[ P=50 kW \]</span>.</p>
-<div id="65f849e8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="a367bd47-64dc-49b2-ceb5-5a4381c49727" data-execution_count="12">
+<div id="65f849e8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="a367bd47-64dc-49b2-ceb5-5a4381c49727">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -851,7 +852,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <p><span class="math display">\[ J'(p) = 0 \]</span></p>
 <p>or</p>
 <p><span class="math display">\[c_a J'_a(p) = - c_b J'_b(p) \]</span></p>
-<div id="c21136b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="0c48e84d-2957-4f9f-e713-507305830f12" data-execution_count="13">
+<div id="c21136b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="0c48e84d-2957-4f9f-e713-507305830f12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dJa(P):</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">2</span><span class="op">*</span><span class="fl">0.008</span><span class="op">*</span>P</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dJb(P):</span>
@@ -884,7 +885,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <h2 class="anchored" data-anchor-id="travel-speed">Travel speed</h2>
 <p><span class="math display">\[ J_1 = k_1 v^2 \]</span> <span class="math display">\[ J_2 = \frac{d}{v} \]</span></p>
 <p><span class="math display">\[ d = 1000 km \]</span> <span class="math display">\[ k_1 = 5\cdot 10^{-5} £ \frac{s^2}{m^2} \]</span></p>
-<div id="Y1ngJ3onrGJd" class="cell" data-execution_count="14">
+<div id="Y1ngJ3onrGJd" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> J1(v):</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fl">5E-5</span> <span class="op">*</span> v<span class="op">**</span><span class="dv">2</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> J2(v):</span>
@@ -893,7 +894,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 </section>
 <section id="scalarisation-1" class="level2">
 <h2 class="anchored" data-anchor-id="scalarisation-1">Scalarisation</h2>
-<div id="X4KAYkmOwH1N" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="bc03f09d-1805-47df-9fc0-a0f96906526f" data-execution_count="15">
+<div id="X4KAYkmOwH1N" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="bc03f09d-1805-47df-9fc0-a0f96906526f">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.linspace(<span class="dv">700</span>,<span class="dv">900</span>,<span class="dv">100</span>)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -918,7 +919,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <section id="pareto-frontier-of-travel-speed" class="level2">
 <h2 class="anchored" data-anchor-id="pareto-frontier-of-travel-speed">Pareto Frontier of Travel Speed</h2>
 <p>By plotting the two objectives against each other (<span class="math inline">\(J_2\)</span> vs <span class="math inline">\(J_1\)</span>), we can visualize the Pareto front. Every point on this curve represents an optimal compromise for a specific time-cost valuation.</p>
-<div id="GJ3UnxFezCWz" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="feb1d87e-9a78-4bc3-84f1-deb77fa9a6a9" data-execution_count="16">
+<div id="GJ3UnxFezCWz" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="feb1d87e-9a78-4bc3-84f1-deb77fa9a6a9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>plt.plot(J1(v), J2(v), linewidth<span class="op">=</span><span class="dv">2</span>)</span>
@@ -939,7 +940,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 </section>
 <section id="optimisation" class="level2">
 <h2 class="anchored" data-anchor-id="optimisation">Optimisation</h2>
-<div id="e6rAO3jQRllF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="9d2b6697-25e5-4c3f-8576-af21fcfc3de0" data-execution_count="17">
+<div id="e6rAO3jQRllF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="9d2b6697-25e5-4c3f-8576-af21fcfc3de0">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> <span class="kw">lambda</span> v: J1(v) <span class="op">+</span> <span class="dv">100</span><span class="op">*</span>J2(v)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>pstar <span class="op">=</span> opt.minimize(J,np.array([<span class="dv">700</span>]))</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>pstar</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -960,7 +961,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <section id="sensitivity-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="sensitivity-analysis">Sensitivity analysis</h2>
 <p>Again, we can vary the cost to explore different relationships. In this case, we are interested in the best speed depending on the time cost.</p>
-<div id="8a053428" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="3db1a3d5-1ade-4527-9a04-0fb541d2f094" data-execution_count="18">
+<div id="8a053428" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="3db1a3d5-1ade-4527-9a04-0fb541d2f094">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>time_costs <span class="op">=</span> np.linspace(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">100</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>optimal_speeds <span class="op">=</span> []</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>

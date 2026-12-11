@@ -91,6 +91,153 @@
     "text": "Conclusion\nCongratulations on completing this introductory lab on Optimization! You now know how to: 1. Load and visualize experimental datasets. 2. Perform polynomial fitting using numpy. 3. Solve optimization problems numerically via interval bisection root-finding. 4. Use professional optimization routines with scipy.optimize.minimize."
   },
   {
+    "objectID": "opt/opt5_Pareto.html",
+    "href": "opt/opt5_Pareto.html",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "",
+    "text": "Part B: Optimisation\nSession 5: Pareto Optimality"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#revision-history",
+    "href": "opt/opt5_Pareto.html#revision-history",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Revision History",
+    "text": "Revision History\n\n\n\nAspect\nValue\n\n\n\n\nOwner\nThomas Steffen\n\n\nLocation\nGoogle Drive\n\n\nConfidentiality\nPublic\n\n\n\n\n\n\nDate\nUpdate\n\n\n\n\n2026-01-11\ncreation\n\n\n2026-01-12\ngithub\n\n\n2026-01-13\nJupyterLite\n\n\n2026-01-14\njupyterlab-slideshow\n\n\n2026-01-21\noptimisation complete\n\n\n2026-11-27\nspawn\n\n\n2026-12-01\nupdate\n\n\n\n\nfrom datetime import datetime\nstr(datetime.today())\n\n'2026-12-07 14:03:39.678789'"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#intro",
+    "href": "opt/opt5_Pareto.html#intro",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Intro",
+    "text": "Intro\nThis notebook shows how different goals or objectives can interact, using engineering examples. Engineering is often a trade-off between different concerns and requirements, so this is a typical engineering problem.\nWritten by Thomas Steffen for teaching purposes.\nThis is an open educational resource available on github at https://www.github.com/tsteffenlboro .\nThe code should be simple and mostly self explanatory. It follows the principle to always check every line, every function, and to demonstrate that it achieved success."
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#set-up-python",
+    "href": "opt/opt5_Pareto.html#set-up-python",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Set-up Python",
+    "text": "Set-up Python\nThis code sets up our Python environment.\n\nimport numpy as np\nimport sympy as sym\nimport matplotlib.pyplot as plt\nimport scipy.optimize as opt\n!pip install pymoo\n\n\nCollecting pymoo\n  Downloading pymoo-0.6.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)\nRequirement already satisfied: numpy&gt;=1.19.3 in /usr/local/lib/python3.13/dist-packages (from pymoo) (2.4.6)\nRequirement already satisfied: scipy&gt;=1.1 in /usr/local/lib/python3.13/dist-packages (from pymoo) (1.16.3)\nCollecting moocore&gt;=0.1.7 (from pymoo)\n  Downloading moocore-0.3.2-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.5 kB)\nRequirement already satisfied: autograd&gt;=1.4 in /usr/local/lib/python3.13/dist-packages (from pymoo) (1.9.1)\nCollecting cma&gt;=3.4.0 (from pymoo)\n  Downloading cma-4.6.0-py3-none-any.whl.metadata (9.2 kB)\nRequirement already satisfied: matplotlib&gt;=3 in /usr/local/lib/python3.13/dist-packages (from pymoo) (3.10.0)\nCollecting alive_progress (from pymoo)\n  Downloading alive_progress-3.3.0-py3-none-any.whl.metadata (72 kB)\nCollecting Deprecated (from pymoo)\n  Downloading deprecated-3.0.1-py3-none-any.whl.metadata (6.5 kB)\nRequirement already satisfied: contourpy&gt;=1.0.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (1.4.0)\nRequirement already satisfied: cycler&gt;=0.10 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (0.12.1)\nRequirement already satisfied: fonttools&gt;=4.22.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (4.68.0)\nRequirement already satisfied: kiwisolver&gt;=1.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (1.5.1)\nRequirement already satisfied: packaging&gt;=20.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (26.4)\nRequirement already satisfied: pillow&gt;=8 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (11.3.0)\nRequirement already satisfied: pyparsing&gt;=2.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (3.3.3)\nRequirement already satisfied: python-dateutil&gt;=2.7 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (2.9.0.post0)\nRequirement already satisfied: cffi&gt;=1.17.1 in /usr/local/lib/python3.13/dist-packages (from moocore&gt;=0.1.7-&gt;pymoo) (2.1.1)\nRequirement already satisfied: platformdirs in /usr/local/lib/python3.13/dist-packages (from moocore&gt;=0.1.7-&gt;pymoo) (4.14.8)\nRequirement already satisfied: pycparser in /usr/local/lib/python3.13/dist-packages (from cffi&gt;=1.17.1-&gt;moocore&gt;=0.1.7-&gt;pymoo) (3.12)\nRequirement already satisfied: six&gt;=1.5 in /usr/local/lib/python3.13/dist-packages (from python-dateutil&gt;=2.7-&gt;matplotlib&gt;=3-&gt;pymoo) (1.17.0)\nCollecting about-time==4.2.1 (from alive_progress-&gt;pymoo)\n  Downloading about_time-4.2.1-py3-none-any.whl.metadata (13 kB)\nCollecting graphemeu==0.7.2 (from alive_progress-&gt;pymoo)\n  Downloading graphemeu-0.7.2-py3-none-any.whl.metadata (7.8 kB)\nRequirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13/dist-packages (from Deprecated-&gt;pymoo) (2.5.2)\nDownloading pymoo-0.6.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 98.2 MB/s  0:00:00\nDownloading cma-4.6.0-py3-none-any.whl (357 kB)\nDownloading moocore-0.3.2-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (879 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 879.5/879.5 kB 39.0 MB/s  0:00:00\nDownloading alive_progress-3.3.0-py3-none-any.whl (78 kB)\nDownloading about_time-4.2.1-py3-none-any.whl (13 kB)\nDownloading graphemeu-0.7.2-py3-none-any.whl (22 kB)\nDownloading deprecated-3.0.1-py3-none-any.whl (22 kB)\nInstalling collected packages: graphemeu, Deprecated, cma, about-time, moocore, alive_progress, pymoo\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7/7 [pymoo]\nSuccessfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cma-4.6.0 graphemeu-0.7.2 moocore-0.3.2 pymoo-0.6.2"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#fuel-tank-example",
+    "href": "opt/opt5_Pareto.html#fuel-tank-example",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Fuel tank example",
+    "text": "Fuel tank example\nWe start with the existing fuel tank example, defining two objectives, maximum volume and minimum material use, using \\(h=2r\\):\n\\[ J_1(r) = -V(r) = -\\pi r^2 2 r \\]\n\\[ J_2(r) = A(r) = 2\\pi r 2 r + 2 \\pi r^2 \\]\n\ndef V(r,h):\n  return np.pi * (r**2) * h\n\ndef A(r,h):\n  return 2*np.pi*r*h + 2*np.pi*r**2"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#pareto-plot-of-the-fuel-tank",
+    "href": "opt/opt5_Pareto.html#pareto-plot-of-the-fuel-tank",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Pareto plot of the fuel tank",
+    "text": "Pareto plot of the fuel tank\nNote that \\(r\\) is a parameter. It can be annotated.\n\nr = np.linspace(0.1, 2.0, 500)\nJ1 = -V(r, 2*r)\nJ2 = A(r, 2*r)\nplt.figure(figsize=(9, 7))\nplt.plot(J1, J2, linewidth=2, label=\"Pareto Curve ($r \\\\in [0.1, 2.0]$)\")\n\nr_targets = np.array([0.1, 0.5, 1.0, 1.5, 2.0])\nJ1_targets = -V(r_targets, 2*r_targets)\nJ2_targets = A(r_targets, 2*r_targets)\nplt.scatter(J1_targets, J2_targets, color='red', s=50, zorder=5, label=\"Specific r values\")\nfor ri, x, y in zip(r_targets, J1_targets, J2_targets):\n    plt.annotate(f\"r={ri}\", (x, y), textcoords=\"offset points\", xytext=(10,-5), ha='left', fontsize=9, fontweight='bold', bbox=dict(boxstyle=\"round,pad=0.3\", fc=\"yellow\", alpha=0.5))\n\nplt.xlabel(\"$J_1(r)$ (Negative Volume in $m^3$)\")\nplt.ylabel(\"$J_2(r)$ (Surface Area in $m^2$)\")\nplt.title(\"Plot of $J_2(r)$ over $J_1(r)$\")\nplt.grid(True, linestyle=\"--\", alpha=0.7)\nplt.legend()\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#wing-size-example",
+    "href": "opt/opt5_Pareto.html#wing-size-example",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Wing size example",
+    "text": "Wing size example\nWe pick up the wing size example, but we introduce a second objective which is the weight.\n\nFB = 10000 # Body weight in N\n# These are for a wing 1m x 1m:\nkw = 30    # Wing weight\nk1 = 0.001 # Induced drag for 1N of weight\nk2 = 3.    # Surface drag\n\ndef wing1(s,c):\n  \"\"\"Wing mass in kg based on span p1 and chord p2 in m\"\"\"\n  return kw*s**2/c\n\ndef wing2(s,c):\n  \"\"\"Wing drag in N based on span p1 and chord p2 in m\"\"\"\n  return k1*FB**2/s**2 + k2*s*c"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#wing-size-pareto-front",
+    "href": "opt/opt5_Pareto.html#wing-size-pareto-front",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Wing size Pareto front",
+    "text": "Wing size Pareto front\nNote how easy it is to use arrays in Python - this is much easier than MATLAB. For this to work, you need to keep your variables separate. (Unlike the optimisation, which expects a vector, so an adaptor function is a good idea.)\n\ns_vals, c_vals = np.mgrid[12:40:1, 2:6:0.1]\nFw = wing1(s_vals,c_vals)\nFd = wing2(s_vals,c_vals)\n\nfig, ax = plt.subplots(figsize=(8,6))\nax.plot(Fd,Fw,color='lightgrey')\nax.plot(Fd.T,Fw.T,color='lightblue')\n\ncorners_s = np.array([12, 12, 39, 39])\ncorners_c = np.array([2.0, 5.9, 2.0, 5.9])\nFw_corners = wing1(corners_s, corners_c)\nFd_corners = wing2(corners_s, corners_c)\n\nax.scatter(Fd_corners, Fw_corners, color='red', s=60, zorder=5, label='Grid Corners')\n# Great use of a powerful for loop - MATLAB can do the same with a matrix\nfor s, c, x, y in zip(corners_s, corners_c, Fd_corners, Fw_corners):\n    ax.annotate(f\"s={s}, c={c:.1f}\", (x, y), textcoords=\"offset points\", xytext=(10,10),\n                ha='left', fontsize=9, fontweight='bold',\n                bbox=dict(boxstyle=\"round,pad=0.3\", fc=\"yellow\", alpha=0.7))\n\nax.set_xlabel(\"Drag in N\")\nax.set_ylabel(\"Wing Weight in N\")\nax.set_title(\"Mapping from Design Space to Objective Space with Corners Annotated\")\nplt.legend()\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#evolutionary-strategies",
+    "href": "opt/opt5_Pareto.html#evolutionary-strategies",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Evolutionary strategies",
+    "text": "Evolutionary strategies\nEnumeration is not very efficient, especially in higher dimensions. Evolutionary algorithms can usually provide a faster solution.\n\nfrom pymoo.core.problem import ElementwiseProblem\nfrom pymoo.algorithms.moo.nsga3 import NSGA3\nfrom pymoo.util.ref_dirs import get_reference_directions\nfrom pymoo.optimize import minimize\n\n# Define the multi-objective problem for the wing\nclass WingDesignProblem(ElementwiseProblem):\n    def __init__(self):\n        # Two variables: span (s) and chord (c)\n        super().__init__(n_var=2,\n                         n_obj=2,\n                         n_ieq_constr=0,\n                         xl=np.array([12.0, 2.0]),  # lower bounds for s and c\n                         xu=np.array([39.0, 5.9]))  # upper bounds for s and c\n\n    def _evaluate(self, x, out, *args, **kwargs):\n        s, c = x[0], x[1]\n\n        # Objective 1: Minimize Wing Weight (wing1)\n        f1 = kw * s**2 / c\n\n        # Objective 2: Minimize Wing Drag (wing2)\n        f2 = k1 * FB**2 / s**2 + k2 * s * c\n\n        out[\"F\"] = [f1, f2]\n\n# Instantiate problem\nwing_problem = WingDesignProblem()\n\n# Generate reference directions for 2 objectives\nref_dirs = get_reference_directions(\"das-dennis\", 2, n_partitions=12)\n\n# Set up NSGA-III\nalgorithm = NSGA3(ref_dirs=ref_dirs)\n\n# Execute optimization\nwing_res = minimize(wing_problem,\n                    algorithm,\n                    ('n_gen', 100),\n                    seed=1,\n                    verbose=False)\n\nfig, ax = plt.subplots(figsize=(9, 7))\nax.scatter(wing_res.F[:, 1], wing_res.F[:, 0], color='blue', s=45,\n           facecolors='none', edgecolors='blue', label='NSGA-III Pareto Solutions', zorder=5)\nax.set_xlabel(\"Drag in N (Objective 2)\")\nax.set_ylabel(\"Wing Weight in N (Objective 1)\")\nax.set_title(\"NSGA-III Pareto Front for Wing Design Problem\")\nplt.legend()\nplt.grid(True, linestyle='--', alpha=0.5)\nplt.show()\nfig, ax = plt.subplots(figsize=(9, 7))\nax.scatter(wing_res.X[:, 0], wing_res.X[:, 1], color='blue', s=45,\n           facecolors='none', edgecolors='blue', label='NSGA-III Pareto Solutions', zorder=5)\nax.set_xlabel(\"Span in m\")\nax.set_ylabel(\"Chord in m\")\nax.set_title(\"NSGA-III Pareto Front for Wing Design Problem\")\nplt.legend()\nplt.grid(True, linestyle='--', alpha=0.5)\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#pareto-optimal-paramaters",
+    "href": "opt/opt5_Pareto.html#pareto-optimal-paramaters",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Pareto optimal paramaters",
+    "text": "Pareto optimal paramaters\nThe analytical solution is\n\\[ c^* = \\frac{2}{3} \\frac{k_1}{k_2} \\frac{F_B^2}{s^{*3}} \\]\n\ns_analytical = np.linspace(12, 39, 500)\nc_analytical = (2 * k1 * FB**2) / (3 * k2 * s_analytical**3)\n\nplt.figure(figsize=(8, 6))\nplt.plot(s_analytical, c_analytical, 'b-', linewidth=2.5, label='Analytical Pareto Front')\nplt.xlabel('Span $s$ in m')\nplt.ylabel('Chord $c$ in m')\nplt.title('Analytical Pareto Optimal Curve in Design Space')\nplt.grid(True, linestyle='--', alpha=0.7)\nplt.legend()\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#numerical-solution",
+    "href": "opt/opt5_Pareto.html#numerical-solution",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Numerical solution",
+    "text": "Numerical solution\nFinally, numerical solutions are possible using several relative cost.\n\n# Define the scalarized objective function\ndef scalarized_objective(x, alpha):\n    s, c = x[0], x[1]\n    # Normalization factors can help balancing, but let's use direct weighted sum\n    # of our objective functions wing1 and wing2\n    return alpha * wing1(s, c) + (1.0 - alpha) * wing2(s, c)\n\n# Define bounds for s and c\nbounds = [(12.0, 39.0), (2.0, 5.9)]\n\n# Sweep alpha from 0 to 1\nalphas = np.linspace(0.0, 1.0, 50)\nopt_s = []\nopt_c = []\nopt_weight = []\nopt_drag = []\n\n# Run optimization for each alpha value\nfor alpha in alphas:\n    # Use multiple starting points to handle potential local minima\n    best_res = None\n    for x0 in [[15.0, 3.0], [30.0, 4.0], [35.0, 5.0]]:\n        res = opt.minimize(scalarized_objective, x0, args=(alpha,), bounds=bounds, method='L-BFGS-B')\n        if res.success:\n            if best_res is None or res.fun &lt; best_res.fun:\n                best_res = res\n\n    if best_res is not None:\n        s_opt, c_opt = best_res.x\n        opt_s.append(s_opt)\n        opt_c.append(c_opt)\n        opt_weight.append(wing1(s_opt, c_opt))\n        opt_drag.append(wing2(s_opt, c_opt))\n\nfig, ax = plt.subplots(figsize=(9, 7))\nax.scatter(opt_drag, opt_weight, color='red', marker='x', s=40, zorder=5, label='Numerical Scalarization Front')\nax.set_xlabel(\"Drag in N\")\nax.set_ylabel(\"Wing Weight in N\")\nax.set_title(\"Numerical Pareto Front via Weighted Sum Scalarization\")\nplt.legend()\nplt.grid(True, linestyle='--', alpha=0.5)\nplt.show()\nfig, ax = plt.subplots(figsize=(9, 7))\nax.scatter(opt_s, opt_c, color='red', marker='x', s=40, zorder=5, label='Numerical Scalarization Front')\nax.set_xlabel(\"Span inm\")\nax.set_ylabel(\"Chord in m\")\nax.set_title(\"Numerical Pareto Front via Weighted Sum Scalarization\")\nplt.legend()\nplt.grid(True, linestyle='--', alpha=0.5)\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#hybrid-powertrain",
+    "href": "opt/opt5_Pareto.html#hybrid-powertrain",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Hybrid powertrain",
+    "text": "Hybrid powertrain\nFor the hybrid powertrain we have a total power demand:\n\\[ P = P_a + P_b \\]\nwith individual costs:\n\\[ J_a = a_0 + a_1 P_a + a_2 P_a^2 \\] \\[ J_b = b_0 + b_1 P_b + b_2 P_b^2 \\]\nand a scalarised total cost:\n\\[ J = c_a J_a + c_b J_b \\]\nAll powers are in kW, costs in £/h.\n\ndef Ja(P):\n  return 5 + 2*P + 0.008*P**2\ndef Jb(P):\n  return 1 + P + 0.002*P**2"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#plot-the-cost-function",
+    "href": "opt/opt5_Pareto.html#plot-the-cost-function",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Plot The Cost Function",
+    "text": "Plot The Cost Function\nNow, we want to plot this function.\n\nPa = np.linspace(0,100)\nPb = np.linspace(-30,100)\nplt.plot(Pa,Ja(Pa),label=\"Engine\")\nplt.plot(Pb,Jb(Pb),label=\"Motor\")\nplt.xlabel(\"Output Power in kW\")\nplt.ylabel(\"Input Power in kW\")\nplt.title(\"Cost Functions\")\nplt.grid()\nplt.legend()\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#scalarisation",
+    "href": "opt/opt5_Pareto.html#scalarisation",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Scalarisation",
+    "text": "Scalarisation\nLet us assume that a kWh from fuel is 20p, and a kWh electric is 10p. Or maybe the electric is 40p or 80p? \\[ c_a = 0.2 \\] \\[ c_b = 0.1 \\]\nWe will look at \\[ P=50 kW \\].\n\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Define the demand and power allocation\nP_demand = 50.0\nPa_vals = np.linspace(0, P_demand, 200)\nPb_vals = P_demand - Pa_vals\n\n# Calculate individual costs\nJa_vals = Ja(Pa_vals)\nJb_vals = Jb(Pb_vals)\n\nplt.figure(figsize=(10, 6))\n\n# Case 1: ca = 0.2, cb = 0.1\nca1, cb1 = 0.2, 0.1\nJ_total_1 = ca1 * Ja_vals + cb1 * Jb_vals\nplt.plot(Pa_vals, J_total_1, 'b-', label=f'Cheap Elec (c_b={cb1})', linewidth=2)\n\n# Case 2: ca = 0.2, cb = 0.9\nca2, cb2 = 0.2, 0.4\nJ_total_2 = ca2 * Ja_vals + cb2 * Jb_vals\nplt.plot(Pa_vals, J_total_2, 'g-', label=f'Medium Elec (c_b={cb2})', linewidth=2)\n\n# Case 2: ca = 0.2, cb = 0.9\nca3, cb3 = 0.2, 0.9\nJ_total_3 = ca3 * Ja_vals + cb3 * Jb_vals\nplt.plot(Pa_vals, J_total_3, 'r-', label=f'Expensive Elec (c_b={cb3})', linewidth=2)\n\nplt.xlabel(\"Engine Power $P_a$ (kW)\")\nplt.ylabel(\"Total Cost $J$ (£/h)\")\nplt.title(\"Total Cost\")\nplt.grid(True, linestyle='--', alpha=0.7)\nplt.legend()\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#cost-derivative",
+    "href": "opt/opt5_Pareto.html#cost-derivative",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Cost derivative",
+    "text": "Cost derivative\nThe best way to find the optimum is to look for stationarity:\n\\[ J'(p) = 0 \\]\nor\n\\[c_a J'_a(p) = - c_b J'_b(p) \\]\n\ndef dJa(P):\n  return 2 + 2*0.008*P\ndef dJb(P):\n  return 1 + 2*0.002*P\n\nP0 = 50\nps = np.linspace(0, P0, 200)\nplt.figure(figsize=(10, 6))\n\nplt.plot(ps, 0.2 * dJa(ps), 'b-', label=\"Fuel\", linewidth=2)\nfor cb in (0.1,0.3,0.35,0.4,0.45,0.5,0.55,0.8):\n  plt.plot(ps, cb  * dJb(P0-ps), 'g-', label=f\"-Elec (c_b={cb})\")\n\nplt.xlabel(\"Engine Power $P_a$ (kW)\")\nplt.ylabel(\"Cost Derivative $J'(P_a)$ (£/h/kW)\")\nplt.title(\"Cost Function Derivatives\")\nplt.grid(True, linestyle='--', alpha=0.7)\nplt.legend()\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#travel-speed",
+    "href": "opt/opt5_Pareto.html#travel-speed",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Travel speed",
+    "text": "Travel speed\n\\[ J_1 = k_1 v^2 \\] \\[ J_2 = \\frac{d}{v} \\]\n\\[ d = 1000 km \\] \\[ k_1 = 5\\cdot 10^{-5} £ \\frac{s^2}{m^2} \\]\n\ndef J1(v):\n  return 5E-5 * v**2\ndef J2(v):\n  return 1000/v"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#scalarisation-1",
+    "href": "opt/opt5_Pareto.html#scalarisation-1",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Scalarisation",
+    "text": "Scalarisation\n\nv = np.linspace(700,900,100)\nplt.figure(figsize=(8, 6))\n\nplt.plot(v, J1(v), \"g-\", label=\"Fuel Cost\", linewidth=2)\nplt.plot(v, 25*J2(v), \"r-\", label=\"Time Value\", linewidth=2)\nplt.plot(v, J1(v)+25*J2(v), \"b-\", label=\"Total Cost\", linewidth=2)\n\nplt.xlabel(\"Speed $v$ (km/h)\")\nplt.ylabel(\"Cost\")\nplt.grid(True, linestyle='--', alpha=0.7)\nplt.legend()\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#pareto-frontier-of-travel-speed",
+    "href": "opt/opt5_Pareto.html#pareto-frontier-of-travel-speed",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Pareto Frontier of Travel Speed",
+    "text": "Pareto Frontier of Travel Speed\nBy plotting the two objectives against each other (\\(J_2\\) vs \\(J_1\\)), we can visualize the Pareto front. Every point on this curve represents an optimal compromise for a specific time-cost valuation.\n\nplt.figure(figsize=(8, 6))\n\nplt.plot(J1(v), J2(v), linewidth=2)\n\nplt.xlabel(\"Cost in £\")\nplt.ylabel(\"Time in h\")\nplt.grid(True, linestyle='--', alpha=0.7)\nplt.legend()\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#optimisation",
+    "href": "opt/opt5_Pareto.html#optimisation",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Optimisation",
+    "text": "Optimisation\n\nJ = lambda v: J1(v) + 100*J2(v)\npstar = opt.minimize(J,np.array([700]))\npstar\n\n  message: Optimization terminated successfully.\n  success: True\n   status: 0\n      fun: 150.00000000258154\n        x: [ 1.000e+03]\n      nit: 6\n      jac: [-1.907e-06]\n hess_inv: [[ 3.307e+03]]\n     nfev: 22\n     njev: 11"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#sensitivity-analysis",
+    "href": "opt/opt5_Pareto.html#sensitivity-analysis",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Sensitivity analysis",
+    "text": "Sensitivity analysis\nAgain, we can vary the cost to explore different relationships. In this case, we are interested in the best speed depending on the time cost.\n\ntime_costs = np.linspace(10, 100, 100)\noptimal_speeds = []\n\n# Calculate optimal speed for each time cost\nfor c_time in time_costs:\n    # Define the objective function with the specific time cost\n    J_temp = lambda v: J1(v) + c_time * J2(v)\n    # Minimize starting from a reasonable guess (e.g., 700 km/h)\n    res = opt.minimize(J_temp, np.array([700.0]))\n    optimal_speeds.append(res.x[0])\n\n# Plot the relationship between time cost and optimal speed\nplt.figure(figsize=(9, 6))\nplt.plot(time_costs, optimal_speeds, 'b-', linewidth=2.5)\nplt.xlabel(\"Time Cost (£/h)\")\nplt.ylabel(\"Optimal Speed $v^*$ (km/h)\")\nplt.title(\"Optimal Speed as a Function of Time Cost\")\nplt.grid(True, linestyle='--', alpha=0.7)\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt5_Pareto.html#conclusion",
+    "href": "opt/opt5_Pareto.html#conclusion",
+    "title": "TTB948 Engineering Analysis and Optimisation",
+    "section": "Conclusion",
+    "text": "Conclusion\nWe have seen that several objectives are common.\nScalarisation via relative costs is a great approach.\nPareto plots can help to explore the trade-off.\nAt the end of the day, it is a judgement call."
+  },
+  {
     "objectID": "opt/opt_0_test.html",
     "href": "opt/opt_0_test.html",
     "title": "",

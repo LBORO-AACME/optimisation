@@ -206,7 +206,7 @@ window.Quarto = {
 
 
 <p>Part B: Optimisation</p>
-<p>Session 5: Pareto Optimality</p>
+<p>Session 6: Engineering Example</p>
 <section id="revision-history" class="level2">
 <h2 class="anchored" data-anchor-id="revision-history">Revision History</h2>
 <table class="caption-top table">
@@ -269,25 +269,38 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<div id="D0KM5vApq2pr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:35}}" data-outputid="c6a66042-50cb-4555-8ca3-73ff6862443d">
+<div id="D0KM5vApq2pr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="9a8152cf-8cde-4222-b7e5-9bdb70bbe1ee" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">str</span>(datetime.today())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>'2026-12-07 14:03:39.678789'</code></pre>
+<pre><code>'2026-12-11 13:50:04.299356'</code></pre>
 </div>
 </div>
 </section>
-<section id="intro" class="level2">
-<h2 class="anchored" data-anchor-id="intro">Intro</h2>
-<p>This notebook shows how different goals or objectives can interact, using engineering examples. Engineering is often a trade-off between different concerns and requirements, so this is a typical engineering problem.</p>
-<p>Written by Thomas Steffen for teaching purposes.</p>
-<p>This is an open educational resource available on github at https://www.github.com/tsteffenlboro .</p>
-<p>The code should be simple and mostly self explanatory. It follows the principle to always check every line, every function, and to demonstrate that it achieved success.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<section id="this-notebook" class="level3">
+<h3 class="anchored" data-anchor-id="this-notebook">This Notebook</h3>
+<p>his notebook shows how different goals or objectives can interact, using engineering examples. Engineering is often a trade-off between different concerns and requirements, so this is a typical engineering problem.</p>
+<p>This is an open educational resource available on github at https://lboro-aacme.github.io/optimisation/opt/ . Written by Thomas Steffen for teaching purposes.</p>
+<p>The code should be simple and mostly self explanatory. It follows the principle to always check every line, every function, and to demonstrate that it achieved success. There are several version of this notebook, some with self guided exercises.</p>
+</section>
+<section id="leaf-spring-problem" class="level3">
+<h3 class="anchored" data-anchor-id="leaf-spring-problem">Leaf Spring Problem</h3>
+<p>A leaf spring is a simple, robust form of spring commonly used for suspension in wheeled vehicles. Historically favored for heavy-duty commercial vehicles, it plays a critical role in absorbing shocks and maintaining contact between wheels and the road.</p>
+<p>In modern engineering, designing a leaf spring is a multi-objective optimization problem characterized by competing requirements: 1. <strong>Maximising Stiffness (or Load Capacity):</strong> Ensuring the spring can carry the target loads and maintain ride height. 2. <strong>Minimising Material Use (Mass):</strong> Reducing weight is key to lowering manufacturing costs, reducing unsprung mass, and improving vehicle fuel efficiency.</p>
+</section>
+<section id="thickness-profile" class="level3">
+<h3 class="anchored" data-anchor-id="thickness-profile">Thickness Profile</h3>
+<p>To achieve an optimal strength-to-weight ratio, engineers use variable-thickness designs. By thinning the spring where bending moments are low (near the eyes/ends) and keeping it thick where moments are peak (at the center clamp), we can distribute stresses evenly and minimize redundant material.</p>
+<p>In this analysis, we approximate the continuous thickness profile of the leaf spring using a set of discrete thickness coordinates along its length. By optimizing these discrete parameters, we can find the ideal shape that achieves maximum stiffness for the lowest possible material volume.</p>
+<p>This could also be achieved using a parametric CAD design, the use of FEA linked to your CAD program, and a parametric optimisation tool. But the example is simple enough that we do not need a full FEA solver, and we can appreciate the very moderate amount of code required to solve it.</p>
+</section>
 </section>
 <section id="set-up-python" class="level2">
 <h2 class="anchored" data-anchor-id="set-up-python">Set-up Python</h2>
 <p>This code sets up our Python environment.</p>
-<div id="9194755d-a1e2-4055-b449-802d26d2a785" class="cell" data-editable="true" data-tags="[]" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="e0af009d-6ab4-4dc5-dbb5-4f7b979889e7">
+<div id="9194755d-a1e2-4055-b449-802d26d2a785" class="cell" data-editable="true" data-tags="[]" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="738f8de0-6b57-48b2-8d83-72035306d725" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sym</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -311,14 +324,14 @@ Collecting Deprecated (from pymoo)
   Downloading deprecated-3.0.1-py3-none-any.whl.metadata (6.5 kB)
 Requirement already satisfied: contourpy&gt;=1.0.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (1.4.0)
 Requirement already satisfied: cycler&gt;=0.10 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (0.12.1)
-Requirement already satisfied: fonttools&gt;=4.22.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (4.68.0)
+Requirement already satisfied: fonttools&gt;=4.22.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (4.69.1)
 Requirement already satisfied: kiwisolver&gt;=1.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (1.5.1)
 Requirement already satisfied: packaging&gt;=20.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (26.4)
-Requirement already satisfied: pillow&gt;=8 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (11.3.0)
+Requirement already satisfied: pillow&gt;=8 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (13.0.0)
 Requirement already satisfied: pyparsing&gt;=2.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (3.3.3)
 Requirement already satisfied: python-dateutil&gt;=2.7 in /usr/local/lib/python3.13/dist-packages (from matplotlib&gt;=3-&gt;pymoo) (2.9.0.post0)
 Requirement already satisfied: cffi&gt;=1.17.1 in /usr/local/lib/python3.13/dist-packages (from moocore&gt;=0.1.7-&gt;pymoo) (2.1.1)
-Requirement already satisfied: platformdirs in /usr/local/lib/python3.13/dist-packages (from moocore&gt;=0.1.7-&gt;pymoo) (4.14.8)
+Requirement already satisfied: platformdirs in /usr/local/lib/python3.13/dist-packages (from moocore&gt;=0.1.7-&gt;pymoo) (4.14.9)
 Requirement already satisfied: pycparser in /usr/local/lib/python3.13/dist-packages (from cffi&gt;=1.17.1-&gt;moocore&gt;=0.1.7-&gt;pymoo) (3.12)
 Requirement already satisfied: six&gt;=1.5 in /usr/local/lib/python3.13/dist-packages (from python-dateutil&gt;=2.7-&gt;matplotlib&gt;=3-&gt;pymoo) (1.17.0)
 Collecting about-time==4.2.1 (from alive_progress-&gt;pymoo)
@@ -327,10 +340,10 @@ Collecting graphemeu==0.7.2 (from alive_progress-&gt;pymoo)
   Downloading graphemeu-0.7.2-py3-none-any.whl.metadata (7.8 kB)
 Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13/dist-packages (from Deprecated-&gt;pymoo) (2.5.2)
 Downloading pymoo-0.6.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)
-   <span class="ansi-bright-black-fg">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-green-fg">5.2/5.2 MB</span> <span class="ansi-red-fg">98.2 MB/s</span>  <span class="ansi-yellow-fg">0:00:00</span>
+   <span class="ansi-bright-black-fg">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-green-fg">5.2/5.2 MB</span> <span class="ansi-red-fg">15.4 MB/s</span>  <span class="ansi-yellow-fg">0:00:00</span>
 Downloading cma-4.6.0-py3-none-any.whl (357 kB)
 Downloading moocore-0.3.2-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (879 kB)
-   <span class="ansi-bright-black-fg">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-green-fg">879.5/879.5 kB</span> <span class="ansi-red-fg">39.0 MB/s</span>  <span class="ansi-yellow-fg">0:00:00</span>
+   <span class="ansi-bright-black-fg">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-green-fg">879.5/879.5 kB</span> <span class="ansi-red-fg">10.5 MB/s</span>  <span class="ansi-yellow-fg">0:00:00</span>
 Downloading alive_progress-3.3.0-py3-none-any.whl (78 kB)
 Downloading about_time-4.2.1-py3-none-any.whl (13 kB)
 Downloading graphemeu-0.7.2-py3-none-any.whl (22 kB)
@@ -348,7 +361,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <p>We start with the existing fuel tank example, defining two objectives, maximum volume and minimum material use, using <span class="math inline">\(h=2r\)</span>:</p>
 <p><span class="math display">\[ J_1(r) = -V(r) = -\pi r^2 2 r \]</span></p>
 <p><span class="math display">\[ J_2(r) = A(r) = 2\pi r 2 r + 2 \pi r^2 \]</span></p>
-<div id="sHHaJ099RqGu" class="cell">
+<div id="sHHaJ099RqGu" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> V(r,h):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> np.pi <span class="op">*</span> (r<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> h</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -359,7 +372,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <section id="pareto-plot-of-the-fuel-tank" class="level2">
 <h2 class="anchored" data-anchor-id="pareto-plot-of-the-fuel-tank">Pareto plot of the fuel tank</h2>
 <p>Note that <span class="math inline">\(r\)</span> is a parameter. It can be annotated.</p>
-<div id="wI47cKefQulm" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:651}}" data-outputid="f7db2080-120e-4ce5-d3ff-4eac23f3ca3e">
+<div id="wI47cKefQulm" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="fd6a820a-b5b6-437b-8edb-aa06ee287a90" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linspace(<span class="fl">0.1</span>, <span class="fl">2.0</span>, <span class="dv">500</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>J1 <span class="op">=</span> <span class="op">-</span>V(r, <span class="dv">2</span><span class="op">*</span>r)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>J2 <span class="op">=</span> A(r, <span class="dv">2</span><span class="op">*</span>r)</span>
@@ -391,7 +404,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <section id="wing-size-example" class="level2">
 <h2 class="anchored" data-anchor-id="wing-size-example">Wing size example</h2>
 <p>We pick up the wing size example, but we introduce a second objective which is the weight.</p>
-<div id="cn0o2Fb1PhUI" class="cell">
+<div id="cn0o2Fb1PhUI" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>FB <span class="op">=</span> <span class="dv">10000</span> <span class="co"># Body weight in N</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># These are for a wing 1m x 1m:</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>kw <span class="op">=</span> <span class="dv">30</span>    <span class="co"># Wing weight</span></span>
@@ -410,7 +423,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <section id="wing-size-pareto-front" class="level2">
 <h2 class="anchored" data-anchor-id="wing-size-pareto-front">Wing size Pareto front</h2>
 <p>Note how easy it is to use arrays in Python - this is much easier than MATLAB. For this to work, you need to keep your variables separate. (Unlike the optimisation, which expects a vector, so an adaptor function is a good idea.)</p>
-<div id="y7d_122GnizC" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:564}}" data-outputid="9655e44d-8122-4612-8201-183ae351c3b0">
+<div id="y7d_122GnizC" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="48af6a59-b956-4869-b06a-02ca24e0d2ed" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>s_vals, c_vals <span class="op">=</span> np.mgrid[<span class="dv">12</span>:<span class="dv">40</span>:<span class="dv">1</span>, <span class="dv">2</span>:<span class="dv">6</span>:<span class="fl">0.1</span>]</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>Fw <span class="op">=</span> wing1(s_vals,c_vals)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>Fd <span class="op">=</span> wing2(s_vals,c_vals)</span>
@@ -448,7 +461,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <section id="evolutionary-strategies" class="level2">
 <h2 class="anchored" data-anchor-id="evolutionary-strategies">Evolutionary strategies</h2>
 <p>Enumeration is not very efficient, especially in higher dimensions. Evolutionary algorithms can usually provide a faster solution.</p>
-<div id="UcP7GUAoJtnF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:1000}}" data-outputid="e0007027-660b-4430-c113-a1714e2d39e2">
+<div id="UcP7GUAoJtnF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="a14a1bb7-82f1-45a4-a223-15ad7eaac7ac" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pymoo.core.problem <span class="im">import</span> ElementwiseProblem</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pymoo.algorithms.moo.nsga3 <span class="im">import</span> NSGA3</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pymoo.util.ref_dirs <span class="im">import</span> get_reference_directions</span>
@@ -529,7 +542,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <h2 class="anchored" data-anchor-id="pareto-optimal-paramaters">Pareto optimal paramaters</h2>
 <p>The analytical solution is</p>
 <p><span class="math display">\[ c^* = \frac{2}{3} \frac{k_1}{k_2} \frac{F_B^2}{s^{*3}} \]</span></p>
-<div id="Yq-Y6encV-TS" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:568}}" data-outputid="0ad42605-6c5a-40bd-e7d7-9cf746403639">
+<div id="Yq-Y6encV-TS" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="86731107-3d0d-4da7-f084-d5c37196a500" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>s_analytical <span class="op">=</span> np.linspace(<span class="dv">12</span>, <span class="dv">39</span>, <span class="dv">500</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>c_analytical <span class="op">=</span> (<span class="dv">2</span> <span class="op">*</span> k1 <span class="op">*</span> FB<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> (<span class="dv">3</span> <span class="op">*</span> k2 <span class="op">*</span> s_analytical<span class="op">**</span><span class="dv">3</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -553,7 +566,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <section id="numerical-solution" class="level2">
 <h2 class="anchored" data-anchor-id="numerical-solution">Numerical solution</h2>
 <p>Finally, numerical solutions are possible using several relative cost.</p>
-<div id="3Sm1stMDLrif" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:1000}}" data-outputid="d6fcf74b-8ca9-495e-a88a-3c6e828c9a4a">
+<div id="3Sm1stMDLrif" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="ae7c9a43-cfb0-4399-a0ef-192190049a94" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the scalarized objective function</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scalarized_objective(x, alpha):</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    s, c <span class="op">=</span> x[<span class="dv">0</span>], x[<span class="dv">1</span>]</span>
@@ -629,7 +642,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <p>and a scalarised total cost:</p>
 <p><span class="math display">\[ J = c_a J_a + c_b J_b \]</span></p>
 <p>All powers are in kW, costs in £/h.</p>
-<div id="d636667f-54f1-476c-b8c9-e48ac8dffdc9" class="cell" data-editable="true" data-tags="[]">
+<div id="d636667f-54f1-476c-b8c9-e48ac8dffdc9" class="cell" data-editable="true" data-tags="[]" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Ja(P):</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">5</span> <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>P <span class="op">+</span> <span class="fl">0.008</span><span class="op">*</span>P<span class="op">**</span><span class="dv">2</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Jb(P):</span>
@@ -639,7 +652,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <section id="plot-the-cost-function" class="level2">
 <h2 class="anchored" data-anchor-id="plot-the-cost-function">Plot The Cost Function</h2>
 <p>Now, we want to plot this function.</p>
-<div id="2TGfZZv4c1zn" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:472}}" data-outputid="e8ef9ece-fd38-404f-9a3e-d2163637976f">
+<div id="2TGfZZv4c1zn" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="aea33263-b374-457a-e739-4b3402c11070" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>Pa <span class="op">=</span> np.linspace(<span class="dv">0</span>,<span class="dv">100</span>)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>Pb <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">30</span>,<span class="dv">100</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>plt.plot(Pa,Ja(Pa),label<span class="op">=</span><span class="st">"Engine"</span>)</span>
@@ -663,7 +676,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <h2 class="anchored" data-anchor-id="scalarisation">Scalarisation</h2>
 <p>Let us assume that a kWh from fuel is 20p, and a kWh electric is 10p. Or maybe the electric is 40p or 80p? <span class="math display">\[ c_a = 0.2 \]</span> <span class="math display">\[ c_b = 0.1 \]</span></p>
 <p>We will look at <span class="math display">\[ P=50 kW \]</span>.</p>
-<div id="65f849e8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:568}}" data-outputid="02151882-0bc4-4512-d961-71ce7368993d">
+<div id="65f849e8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="a367bd47-64dc-49b2-ceb5-5a4381c49727" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -714,7 +727,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <p><span class="math display">\[ J'(p) = 0 \]</span></p>
 <p>or</p>
 <p><span class="math display">\[c_a J'_a(p) = - c_b J'_b(p) \]</span></p>
-<div id="c21136b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:568}}" data-outputid="90d30311-f083-444c-df5a-31aeef6bd864">
+<div id="c21136b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="0c48e84d-2957-4f9f-e713-507305830f12" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dJa(P):</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">2</span><span class="op">*</span><span class="fl">0.008</span><span class="op">*</span>P</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dJb(P):</span>
@@ -747,7 +760,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <h2 class="anchored" data-anchor-id="travel-speed">Travel speed</h2>
 <p><span class="math display">\[ J_1 = k_1 v^2 \]</span> <span class="math display">\[ J_2 = \frac{d}{v} \]</span></p>
 <p><span class="math display">\[ d = 1000 km \]</span> <span class="math display">\[ k_1 = 5\cdot 10^{-5} £ \frac{s^2}{m^2} \]</span></p>
-<div id="Y1ngJ3onrGJd" class="cell">
+<div id="Y1ngJ3onrGJd" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> J1(v):</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fl">5E-5</span> <span class="op">*</span> v<span class="op">**</span><span class="dv">2</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> J2(v):</span>
@@ -756,7 +769,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 </section>
 <section id="scalarisation-1" class="level2">
 <h2 class="anchored" data-anchor-id="scalarisation-1">Scalarisation</h2>
-<div id="X4KAYkmOwH1N" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:547}}" data-outputid="c2e2236b-26a7-4f43-9972-d81b48834ef5">
+<div id="X4KAYkmOwH1N" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="bc03f09d-1805-47df-9fc0-a0f96906526f" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.linspace(<span class="dv">700</span>,<span class="dv">900</span>,<span class="dv">100</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -781,7 +794,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <section id="pareto-frontier-of-travel-speed" class="level2">
 <h2 class="anchored" data-anchor-id="pareto-frontier-of-travel-speed">Pareto Frontier of Travel Speed</h2>
 <p>By plotting the two objectives against each other (<span class="math inline">\(J_2\)</span> vs <span class="math inline">\(J_1\)</span>), we can visualize the Pareto front. Every point on this curve represents an optimal compromise for a specific time-cost valuation.</p>
-<div id="GJ3UnxFezCWz" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:542}}" data-outputid="ee282170-85bb-45a4-9e10-e908043edaeb">
+<div id="GJ3UnxFezCWz" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="feb1d87e-9a78-4bc3-84f1-deb77fa9a6a9" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>plt.plot(J1(v), J2(v), linewidth<span class="op">=</span><span class="dv">2</span>)</span>
@@ -802,11 +815,11 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 </section>
 <section id="optimisation" class="level2">
 <h2 class="anchored" data-anchor-id="optimisation">Optimisation</h2>
-<div id="e6rAO3jQRllF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="a1e36d1e-b089-4949-8175-2f88f923e71b">
+<div id="e6rAO3jQRllF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="9d2b6697-25e5-4c3f-8576-af21fcfc3de0" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> <span class="kw">lambda</span> v: J1(v) <span class="op">+</span> <span class="dv">100</span><span class="op">*</span>J2(v)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>pstar <span class="op">=</span> opt.minimize(J,np.array([<span class="dv">700</span>]))</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>pstar</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="27">
+<div class="cell-output cell-output-display" data-execution_count="17">
 <pre><code>  message: Optimization terminated successfully.
   success: True
    status: 0
@@ -823,7 +836,7 @@ Successfully installed Deprecated-3.0.1 about-time-4.2.1 alive_progress-3.3.0 cm
 <section id="sensitivity-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="sensitivity-analysis">Sensitivity analysis</h2>
 <p>Again, we can vary the cost to explore different relationships. In this case, we are interested in the best speed depending on the time cost.</p>
-<div id="8a053428" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:564}}" data-outputid="53525c76-fca5-4436-b9cd-54ba6572c2fa">
+<div id="8a053428" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:0}}" data-outputid="3db1a3d5-1ade-4527-9a04-0fb541d2f094" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>time_costs <span class="op">=</span> np.linspace(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">100</span>)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>optimal_speeds <span class="op">=</span> []</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>

@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-972ff4b653dda3823e4ca8e4eb795c65.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7c8fb9297935fb1adb681091cdd57e65.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -384,7 +384,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <p><span class="math display">\[\frac{d y_0}{dx} = y_1\]</span> <span class="math display">\[\frac{d y_1}{dx} = \frac{12 F (L - x)}{E b \cdot h(x)^3}\]</span></p>
 <p>With initial conditions at the clamped center (<span class="math inline">\(x=0\)</span>): <span class="math display">\[y_0(0) = 0, \quad y_1(0) = 0\]</span></p>
 <p>Now we can define this function in Python and solve it.</p>
-<div id="e0f43e89" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:690}}" data-outputid="93225ec3-2437-4d21-9741-bdf36a78bcfa" data-execution_count="20">
+<div id="e0f43e89" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:1000}}" data-outputid="dd31b249-c195-4c80-b258-3069280df96d" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Engineering parameters</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> <span class="fl">210e9</span>       <span class="co"># Young's modulus for steel (Pa)</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="fl">0.05</span>        <span class="co"># Width of the leaf spring (m)</span></span>
@@ -428,8 +428,8 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot Thickness Profile</span></span>
 <span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
 <span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>plt.fill_between(sol.t, get_thickness(sol.t)<span class="op">*</span><span class="dv">1000</span><span class="op">/</span><span class="dv">2</span>, <span class="op">-</span>get_thickness(sol.t)<span class="op">*</span><span class="dv">1000</span><span class="op">/</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">'gray'</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, label<span class="op">=</span><span class="st">'Spring Profile'</span>)</span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>plt.set_ylabel(<span class="st">'Thickness (mm)'</span>)</span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>plt.set_title(<span class="st">'Leaf Spring Profile and Calculated Deflection under 3kN Load'</span>)</span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Thickness (mm)'</span>)</span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Leaf Spring Profile and Calculated Deflection under 3kN Load'</span>)</span>
 <span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
 <span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
 <span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
@@ -437,8 +437,8 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot Deflection</span></span>
 <span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
 <span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>plt.plot(sol.t, sol.y[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">1000</span>, <span class="st">'b-'</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">'Deflection (w)'</span>)</span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>plt.set_xlabel(<span class="st">'Distance from Center (m)'</span>)</span>
-<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>plt.set_ylabel(<span class="st">'Deflection (mm)'</span>)</span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Distance from Center (m)'</span>)</span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Deflection (mm)'</span>)</span>
 <span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
 <span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
 <span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
@@ -446,8 +446,8 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot Thickness Profile</span></span>
 <span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
 <span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>plt.fill_between(sol.t, get_thickness(sol.t)<span class="op">*</span><span class="dv">1000</span><span class="op">/</span><span class="dv">2</span> <span class="op">+</span> sol.y[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">1000</span>, <span class="op">-</span>get_thickness(sol.t)<span class="op">*</span><span class="dv">1000</span><span class="op">/</span><span class="dv">2</span> <span class="op">+</span> sol.y[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">1000</span>, color<span class="op">=</span><span class="st">'gray'</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, label<span class="op">=</span><span class="st">'Spring Profile'</span>)</span>
-<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>plt.set_ylabel(<span class="st">'Thickness (mm)'</span>)</span>
-<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>plt.set_title(<span class="st">'Leaf Spring Profile and Calculated Deflection under 3kN Load'</span>)</span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Thickness (mm)'</span>)</span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Leaf Spring Profile and Calculated Deflection under 3kN Load'</span>)</span>
 <span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
 <span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
 <span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
@@ -457,6 +457,20 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <div>
 <figure class="figure">
 <p><img src="opt_6_Example_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="opt_6_Example_files/figure-html/cell-4-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="opt_6_Example_files/figure-html/cell-4-output-3.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>

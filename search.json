@@ -1,96 +1,5 @@
 [
   {
-    "objectID": "opt/opt_B1_intro.html#how-to-use-this-notebook",
-    "href": "opt/opt_B1_intro.html#how-to-use-this-notebook",
-    "title": "Introduction to Optimisation",
-    "section": "How to use this notebook:",
-    "text": "How to use this notebook:\n\nRead each explanation carefully.\nComplete the code cells where you see # YOUR CODE HERE or missing values.\nRun the cells to check if your implementation produces the correct outputs and plots.\n\n\n\n\n\n\n\n\n1/3\n1/3\n\n\n\n\n\n\n\n\nText\n\n\n\n\n\n\n\n```{pyodide}\n#| autorun: true\nprint(\"Users can edit and run this in the browser!\")\n```\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport scipy.optimize as opt\nimport pandas as pd\nimport datetime as dt"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#revision-history",
-    "href": "opt/opt_B1_intro.html#revision-history",
-    "title": "Introduction to Optimisation",
-    "section": "Revision History",
-    "text": "Revision History\n\n\n\nAspect\nValue\n\n\n\n\nOwner\nThomas Steffen\n\n\nLocation\ngithub\n\n\nConfidentiality\nPublic\n\n\n\n\n\n\nDate\nUpdate\n\n\n\n\n2026-01-11\ncreation\n\n\n2026-10-29\ntweaks\n\n\n\n\nstr(dt.datetime.today())\n\n'2026-12-09 14:07:21.870184'"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#data-types",
-    "href": "opt/opt_B1_intro.html#data-types",
-    "title": "Introduction to Optimisation",
-    "section": "Data Types",
-    "text": "Data Types\nThis is a quick demonstration of the Python data types.\nNote how the display is pretty clear, except for strings, which by design can be anything.\n\nprint(1)        # integer\nprint(1.)       # float\nprint(\"1 Text\") # string\nprint(1+1.j)    # complex\nprint((1,))     # tuple\nprint([1])      # list\n\n1\n1.0\n1 Text\n(1+1j)\n(1,)\n[1]"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#arrays",
-    "href": "opt/opt_B1_intro.html#arrays",
-    "title": "Introduction to Optimisation",
-    "section": "Arrays",
-    "text": "Arrays\nArrays are not a native datatype, they come from NumPy.\n\n# Exercise: Complete the arrays below to represent a 1D vector, a 2D matrix, and a 3D tensor.\nvector = np.array([1])\nmatrix = np.array([[1]])\ntensor = np.array([[[1]]])\n\nprint(\"Vector:\", vector)\nprint(\"Matrix:\", matrix)\nprint(\"Tensor:\", tensor)\n\nVector: [1]\nMatrix: [[1]]\nTensor: [[[1]]]"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#indexing",
-    "href": "opt/opt_B1_intro.html#indexing",
-    "title": "Introduction to Optimisation",
-    "section": "Indexing",
-    "text": "Indexing\nIndexing is done with [], and starts from 0.\n\nA = np.array([[1, 2], [3, 4]])\nprint(\"Matrix A:\\n\", A)\n\n# Exercise: Complete the print statements using indexing\n# 1. Print the element in the first row and first column (should be 1)\nprint(\"First element:\", A[0, 0])\n\n# 2. Print the last element of the first row using negative indexing (should be 2)\nprint(\"Last element of row 0:\", A[0, -1])\n\n# 3. Slice and print the entire first row (should be [1, 2])\nprint(\"First row:\", A[0, :])\n\nMatrix A:\n [[1 2]\n [3 4]]\nFirst element: 1\nLast element of row 0: 2\nFirst row: [1 2]"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#functions",
-    "href": "opt/opt_B1_intro.html#functions",
-    "title": "Introduction to Optimisation",
-    "section": "Functions",
-    "text": "Functions\nFunctions are defined using def.\nNote how indentation is used to define blocks. It is not just used for readability.\n\n# Exercise: Define a function named 'double' that takes a parameter 'a' and returns 2 * a\ndef double(a):\n  # YOUR CODE HERE\n  return 2 * a\n\nprint(\"Result of double(3):\", double(3)) # Expected output: 6\n\nResult of double(3): 6"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#section-1-the-dataset",
-    "href": "opt/opt_B1_intro.html#section-1-the-dataset",
-    "title": "Introduction to Optimisation",
-    "section": "Section 1: The Dataset",
-    "text": "Section 1: The Dataset\nLet’s define the independent variable vector \\(p\\) and the target observations \\(j\\) to start our optimisation journey.\n\n# Let's load the measurement dataset\np = np.array([-2., -1., 0., 1., 2.])\nj = np.array([36., 14., 4., -8., 8.])\n\nprint(\"p:\", p)\nprint(\"j:\", j)\n\np: [-2. -1.  0.  1.  2.]\nj: [36. 14.  4. -8.  8.]\n\n\n\nExercise 1: Plotting the Raw Data\nBefore fitting a model, it is crucial to inspect your data. Complete the code below to produce a scatter plot of \\(j\\) versus \\(p\\) with proper axes labels.\n\nplt.figure(figsize=(8, 6))\n\n# Exercise: Use plt.scatter to plot the 'p' array on the x-axis and 'j' array on the y-axis\n# Customize the points with color='red' and label='Data'\n# YOUR CODE HERE\nplt.scatter(p, j, color='red', label='Data')\n\nplt.xlabel('p')\nplt.ylabel('j')\nplt.title('Raw Measurements Scatter Plot')\nplt.grid(True)\nplt.legend()\nplt.show()"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#section-2-quadratic-fitting",
-    "href": "opt/opt_B1_intro.html#section-2-quadratic-fitting",
-    "title": "Introduction to Optimisation",
-    "section": "Section 2: Quadratic Fitting",
-    "text": "Section 2: Quadratic Fitting\nWe will fit a quadratic model to the dataset: \\[ f(p) = a p^2 + b p + c \\]\nTo find the optimal parameters \\(a\\), \\(b\\), and \\(c\\), we can perform a least-squares polynomial fit using np.polyfit().\n\n# Exercise: Complete the call to np.polyfit to obtain coefficients for a 2nd-degree polynomial (quadratic)\n# Hint: the third argument specifies the degree\na, b, c = np.polyfit(p, j, 2)\n\nprint(f\"Fitted coefficients: a = {a:.4f}, b = {b:.4f}, c = {c:.4f}\")\n\n# Exercise: Complete the function below to represent our fitted quadratic model f(p)\ndef f(p):\n  # YOUR CODE HERE\n  return a * p**2 + b * p + c\n\nFitted coefficients: a = 5.2857, b = -7.8000, c = 0.2286\n\n\n\nExercise 2: Visualise the Model\nLet’s plot the continuous model alongside our raw observations to evaluate how well it fits.\n\n# Generate 100 dense points between -2.5 and 2.5 for a smooth line\np_dense = np.linspace(-2.5, 2.5, 100)\n\n# Exercise: Evaluate the model f(p) at p_dense\nj_dense = f(p_dense) # YOUR CODE HERE\n\n# Create the plot\nplt.figure(figsize=(8, 6))\nplt.scatter(p, j, color='red', label='Data Points', zorder=5)\nplt.plot(p_dense, j_dense, color='blue', label='Fitted Quadratic Model')\nplt.xlabel('p')\nplt.ylabel('j')\nplt.title('Quadratic Fit vs Raw Data')\nplt.legend()\nplt.grid(True)\nplt.show()"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#section-3-optimization-via-derivatives-analytical",
-    "href": "opt/opt_B1_intro.html#section-3-optimization-via-derivatives-analytical",
-    "title": "Introduction to Optimisation",
-    "section": "Section 3: Optimization via Derivatives (Analytical)",
-    "text": "Section 3: Optimization via Derivatives (Analytical)\nTo locate the minimum value of our quadratic function analytically, we find the point where the first derivative is zero: \\[ \\frac{df}{dp} = 2 a p + b = 0 \\]\nLet’s define this derivative function.\n\n# Exercise: Define the analytical derivative df/dp\ndef df(p):\n  # YOUR CODE HERE\n  return 2 * a * p + b"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#section-4-root-finding-via-bisection",
-    "href": "opt/opt_B1_intro.html#section-4-root-finding-via-bisection",
-    "title": "Introduction to Optimisation",
-    "section": "Section 4: Root-Finding via Bisection",
-    "text": "Section 4: Root-Finding via Bisection\nThe Bisection Method is a robust root-finding algorithm. It works by repeatedly bisecting an interval and selecting the subinterval in which the root must lie.\nWe will use SciPy’s built-in bisect function to find the root of the derivative \\(df/dp = 0\\) in the interval \\([-2, 2]\\).\n\n# Exercise: Find the root of df on the interval [-2.0, 2.0] using bisect\noptimal_p_bisect = opt.bisect(df, -2.0, 2.0)\nprint(\"Optimal p (Bisection):\", optimal_p_bisect)\n\nOptimal p (Bisection): 0.7378378378361958\n\n\n\nExercise 3: Lambda Expressions\nInstead of defining a complete function block with def, we can define an in-line anonymous function using lambda in Python.\nComplete the bisection call using a lambda function that evaluates \\(2ap + b\\) directly.\n\n# Exercise: Use a lambda function to compute the derivative inside the bisect method\n# Hint: lambda x: ...\noptimal_p_lambda = opt.bisect(lambda x: 2 * a * x + b, -2.0, 2.0)\nprint(\"Optimal p (Lambda Bisection):\", optimal_p_lambda)\n\nOptimal p (Lambda Bisection): 0.7378378378361958\n\n\n\n\nTracking the Solver Steps\nLet’s inspect how the bisection method zooms in on the optimal parameter step-by-step. Run the cell below to print the evaluated points.\n\ndef printreturn(a,b):\n  print(f\"Evaluating: f({a})={b}\")\n  return b\n\nopt.bisect(lambda x: printreturn(x,2 * a * x + b), -2, 2)\n\nEvaluating: f(-2.0)=-28.942857142857136\nEvaluating: f(2.0)=13.34285714285713\nEvaluating: f(0.0)=-7.8000000000000025\nEvaluating: f(1.0)=2.7714285714285634\nEvaluating: f(0.5)=-2.5142857142857196\nEvaluating: f(0.75)=0.1285714285714219\nEvaluating: f(0.625)=-1.1928571428571484\nEvaluating: f(0.6875)=-0.5321428571428637\nEvaluating: f(0.71875)=-0.20178571428572045\nEvaluating: f(0.734375)=-0.03660714285714928\nEvaluating: f(0.7421875)=0.04598214285713631\nEvaluating: f(0.73828125)=0.004687499999993072\nEvaluating: f(0.736328125)=-0.015959821428578103\nEvaluating: f(0.7373046875)=-0.005636160714292515\nEvaluating: f(0.73779296875)=-0.0004743303571492774\nEvaluating: f(0.738037109375)=0.0021065848214218974\nEvaluating: f(0.7379150390625)=0.00081612723213631\nEvaluating: f(0.73785400390625)=0.0001708984374930722\nEvaluating: f(0.737823486328125)=-0.0001517159598281026\nEvaluating: f(0.7378387451171875)=9.591238832484805e-06\nEvaluating: f(0.7378311157226562)=-7.106236049736481e-05\nEvaluating: f(0.7378349304199219)=-3.073556083244e-05\nEvaluating: f(0.7378368377685547)=-1.0572160999977598e-05\nEvaluating: f(0.7378377914428711)=-4.904610833023071e-07\nEvaluating: f(0.7378382682800293)=4.550388874591249e-06\nEvaluating: f(0.7378380298614502)=2.029963895644471e-06\nEvaluating: f(0.7378379106521606)=7.697514057269927e-07\nEvaluating: f(0.7378378510475159)=1.3964516121234283e-07\nEvaluating: f(0.7378378212451935)=-1.7540796104498213e-07\nEvaluating: f(0.7378378361463547)=-1.788140036040886e-08\nEvaluating: f(0.7378378435969353)=6.088188087005619e-08\nEvaluating: f(0.737837839871645)=2.1500240698912876e-08\nEvaluating: f(0.7378378380089998)=1.8094201692520073e-09\nEvaluating: f(0.7378378370776772)=-8.035989651489217e-09\nEvaluating: f(0.7378378375433385)=-3.113284741118605e-09\nEvaluating: f(0.7378378377761692)=-6.519327300225086e-10\nEvaluating: f(0.7378378378925845)=5.787441637039592e-10\nEvaluating: f(0.7378378378343768)=-3.659383907006486e-11\nEvaluating: f(0.7378378378634807)=2.710747182277373e-10\nEvaluating: f(0.7378378378489288)=1.1724043957883623e-10\nEvaluating: f(0.7378378378416528)=4.0323300254385686e-11\nEvaluating: f(0.7378378378380148)=1.864286502950563e-12\nEvaluating: f(0.7378378378361958)=-1.736477628355715e-11\n\n\n0.7378378378361958"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#section-5-direct-function-optimisation",
-    "href": "opt/opt_B1_intro.html#section-5-direct-function-optimisation",
-    "title": "Introduction to Optimisation",
-    "section": "Section 5: Direct Function Optimisation",
-    "text": "Section 5: Direct Function Optimisation\nOften, calculating the analytical derivative is difficult or impossible. In these cases, we can use numerical optimization solvers directly on the objective function \\(f(p)\\).\nWe will use SciPy’s general-purpose solver, minimize().\n\n# Exercise: Call scipy.optimize.minimize on the objective function 'f', starting with an initial guess of 0\nres = opt.minimize(f, 0)\n\nprint(\"Full optimizer result structure:\\n\", res)\nprint(\"\\nOptimal point vector (res.x):\", res.x)\nprint(\"Optimal value (float scalar):\", res.x[0])\n\nFull optimizer result structure:\n   message: Optimization terminated successfully.\n  success: True\n   status: 0\n      fun: -2.648996138996135\n        x: [ 7.378e-01]\n      nit: 2\n      jac: [ 2.980e-08]\n hess_inv: [[ 9.459e-02]]\n     nfev: 6\n     njev: 3\n\nOptimal point vector (res.x): [0.73783783]\nOptimal value (float scalar): 0.7378378324259234\n\n\n\nExercise 4: Tracing direct minimization evaluations\nLet’s run the direct optimization with printed output tracking to observe how many function evaluations the solver makes.\n\n# Exercise: Run the minimize solver, tracking evaluations with printreturn\nopt.minimize(lambda x : printreturn(x,f(x)), 0)\n\nEvaluating: f([0.])=[0.22857143]\nEvaluating: f([1.49011612e-08])=[0.22857131]\nEvaluating: f([1.01])=[-2.25747143]\nEvaluating: f([1.01000001])=[-2.25747139]\nEvaluating: f([0.73783783])=[-2.64899614]\nEvaluating: f([0.73783785])=[-2.64899614]\n\n\n  message: Optimization terminated successfully.\n  success: True\n   status: 0\n      fun: -2.648996138996135\n        x: [ 7.378e-01]\n      nit: 2\n      jac: [ 2.980e-08]\n hess_inv: [[ 9.459e-02]]\n     nfev: 6\n     njev: 3"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#section-6-analyzing-the-hessian",
-    "href": "opt/opt_B1_intro.html#section-6-analyzing-the-hessian",
-    "title": "Introduction to Optimisation",
-    "section": "Section 6: Analyzing the Hessian",
-    "text": "Section 6: Analyzing the Hessian\nFor a 1D quadratic function \\(f(x) = ax^2 + bx + c\\), the second derivative (the Hessian matrix in higher dimensions) is: \\[ \\frac{d^2f}{dx^2} = 2a \\]\nThe inverse Hessian at the optimum is therefore: \\[ H^{-1} = \\frac{1}{2a} \\]\nCompare the analytical \\(1/(2a)\\) with the numerical inverse Hessian hess_inv returned by minimize() below.\n\n# Exercise: Print the analytical inverse Hessian and compare with res.hess_inv\nprint(\"Analytical 1/(2a):\", 1 / (2 * a))\nprint(\"Solver's estimated inverse Hessian:\\n\", res.hess_inv)\n\nAnalytical 1/(2a): 0.09459459459459464\nSolver's estimated inverse Hessian:\n [[0.09459459]]"
-  },
-  {
-    "objectID": "opt/opt_B1_intro.html#conclusion",
-    "href": "opt/opt_B1_intro.html#conclusion",
-    "title": "Introduction to Optimisation",
-    "section": "Conclusion",
-    "text": "Conclusion\nCongratulations on completing this introductory lab on Optimization! You now know how to: 1. Load and visualize experimental datasets. 2. Perform polynomial fitting using numpy. 3. Solve optimization problems numerically via interval bisection root-finding. 4. Use professional optimization routines with scipy.optimize.minimize."
-  },
-  {
     "objectID": "opt/opt_5_Pareto.html",
     "href": "opt/opt_5_Pareto.html",
     "title": "TTB948 Engineering Analysis and Optimisation",
@@ -238,6 +147,97 @@
     "text": "Conclusion\nWe have seen that several objectives are common.\nScalarisation via relative costs is a great approach.\nPareto plots can help to explore the trade-off.\nAt the end of the day, it is a judgement call."
   },
   {
+    "objectID": "opt/opt_B1_intro.html#how-to-use-this-notebook",
+    "href": "opt/opt_B1_intro.html#how-to-use-this-notebook",
+    "title": "Introduction to Optimisation",
+    "section": "How to use this notebook:",
+    "text": "How to use this notebook:\n\nRead each explanation carefully.\nComplete the code cells where you see # YOUR CODE HERE or missing values.\nRun the cells to check if your implementation produces the correct outputs and plots.\n\n\n\n\n\n\n\n\n1/3\n1/3\n\n\n\n\n\n\n\n\nText\n\n\n\n\n\n\n\n```{pyodide}\n#| autorun: true\nprint(\"Users can edit and run this in the browser!\")\n```\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport scipy.optimize as opt\nimport pandas as pd\nimport datetime as dt"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#revision-history",
+    "href": "opt/opt_B1_intro.html#revision-history",
+    "title": "Introduction to Optimisation",
+    "section": "Revision History",
+    "text": "Revision History\n\n\n\nAspect\nValue\n\n\n\n\nOwner\nThomas Steffen\n\n\nLocation\ngithub\n\n\nConfidentiality\nPublic\n\n\n\n\n\n\nDate\nUpdate\n\n\n\n\n2026-01-11\ncreation\n\n\n2026-10-29\ntweaks\n\n\n\n\nstr(dt.datetime.today())\n\n'2026-12-09 14:07:21.870184'"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#data-types",
+    "href": "opt/opt_B1_intro.html#data-types",
+    "title": "Introduction to Optimisation",
+    "section": "Data Types",
+    "text": "Data Types\nThis is a quick demonstration of the Python data types.\nNote how the display is pretty clear, except for strings, which by design can be anything.\n\nprint(1)        # integer\nprint(1.)       # float\nprint(\"1 Text\") # string\nprint(1+1.j)    # complex\nprint((1,))     # tuple\nprint([1])      # list\n\n1\n1.0\n1 Text\n(1+1j)\n(1,)\n[1]"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#arrays",
+    "href": "opt/opt_B1_intro.html#arrays",
+    "title": "Introduction to Optimisation",
+    "section": "Arrays",
+    "text": "Arrays\nArrays are not a native datatype, they come from NumPy.\n\n# Exercise: Complete the arrays below to represent a 1D vector, a 2D matrix, and a 3D tensor.\nvector = np.array([1])\nmatrix = np.array([[1]])\ntensor = np.array([[[1]]])\n\nprint(\"Vector:\", vector)\nprint(\"Matrix:\", matrix)\nprint(\"Tensor:\", tensor)\n\nVector: [1]\nMatrix: [[1]]\nTensor: [[[1]]]"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#indexing",
+    "href": "opt/opt_B1_intro.html#indexing",
+    "title": "Introduction to Optimisation",
+    "section": "Indexing",
+    "text": "Indexing\nIndexing is done with [], and starts from 0.\n\nA = np.array([[1, 2], [3, 4]])\nprint(\"Matrix A:\\n\", A)\n\n# Exercise: Complete the print statements using indexing\n# 1. Print the element in the first row and first column (should be 1)\nprint(\"First element:\", A[0, 0])\n\n# 2. Print the last element of the first row using negative indexing (should be 2)\nprint(\"Last element of row 0:\", A[0, -1])\n\n# 3. Slice and print the entire first row (should be [1, 2])\nprint(\"First row:\", A[0, :])\n\nMatrix A:\n [[1 2]\n [3 4]]\nFirst element: 1\nLast element of row 0: 2\nFirst row: [1 2]"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#functions",
+    "href": "opt/opt_B1_intro.html#functions",
+    "title": "Introduction to Optimisation",
+    "section": "Functions",
+    "text": "Functions\nFunctions are defined using def.\nNote how indentation is used to define blocks. It is not just used for readability.\n\n# Exercise: Define a function named 'double' that takes a parameter 'a' and returns 2 * a\ndef double(a):\n  # YOUR CODE HERE\n  return 2 * a\n\nprint(\"Result of double(3):\", double(3)) # Expected output: 6\n\nResult of double(3): 6"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#section-1-the-dataset",
+    "href": "opt/opt_B1_intro.html#section-1-the-dataset",
+    "title": "Introduction to Optimisation",
+    "section": "Section 1: The Dataset",
+    "text": "Section 1: The Dataset\nLet’s define the independent variable vector \\(p\\) and the target observations \\(j\\) to start our optimisation journey.\n\n# Let's load the measurement dataset\np = np.array([-2., -1., 0., 1., 2.])\nj = np.array([36., 14., 4., -8., 8.])\n\nprint(\"p:\", p)\nprint(\"j:\", j)\n\np: [-2. -1.  0.  1.  2.]\nj: [36. 14.  4. -8.  8.]\n\n\n\nExercise 1: Plotting the Raw Data\nBefore fitting a model, it is crucial to inspect your data. Complete the code below to produce a scatter plot of \\(j\\) versus \\(p\\) with proper axes labels.\n\nplt.figure(figsize=(8, 6))\n\n# Exercise: Use plt.scatter to plot the 'p' array on the x-axis and 'j' array on the y-axis\n# Customize the points with color='red' and label='Data'\n# YOUR CODE HERE\nplt.scatter(p, j, color='red', label='Data')\n\nplt.xlabel('p')\nplt.ylabel('j')\nplt.title('Raw Measurements Scatter Plot')\nplt.grid(True)\nplt.legend()\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#section-2-quadratic-fitting",
+    "href": "opt/opt_B1_intro.html#section-2-quadratic-fitting",
+    "title": "Introduction to Optimisation",
+    "section": "Section 2: Quadratic Fitting",
+    "text": "Section 2: Quadratic Fitting\nWe will fit a quadratic model to the dataset: \\[ f(p) = a p^2 + b p + c \\]\nTo find the optimal parameters \\(a\\), \\(b\\), and \\(c\\), we can perform a least-squares polynomial fit using np.polyfit().\n\n# Exercise: Complete the call to np.polyfit to obtain coefficients for a 2nd-degree polynomial (quadratic)\n# Hint: the third argument specifies the degree\na, b, c = np.polyfit(p, j, 2)\n\nprint(f\"Fitted coefficients: a = {a:.4f}, b = {b:.4f}, c = {c:.4f}\")\n\n# Exercise: Complete the function below to represent our fitted quadratic model f(p)\ndef f(p):\n  # YOUR CODE HERE\n  return a * p**2 + b * p + c\n\nFitted coefficients: a = 5.2857, b = -7.8000, c = 0.2286\n\n\n\nExercise 2: Visualise the Model\nLet’s plot the continuous model alongside our raw observations to evaluate how well it fits.\n\n# Generate 100 dense points between -2.5 and 2.5 for a smooth line\np_dense = np.linspace(-2.5, 2.5, 100)\n\n# Exercise: Evaluate the model f(p) at p_dense\nj_dense = f(p_dense) # YOUR CODE HERE\n\n# Create the plot\nplt.figure(figsize=(8, 6))\nplt.scatter(p, j, color='red', label='Data Points', zorder=5)\nplt.plot(p_dense, j_dense, color='blue', label='Fitted Quadratic Model')\nplt.xlabel('p')\nplt.ylabel('j')\nplt.title('Quadratic Fit vs Raw Data')\nplt.legend()\nplt.grid(True)\nplt.show()"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#section-3-optimization-via-derivatives-analytical",
+    "href": "opt/opt_B1_intro.html#section-3-optimization-via-derivatives-analytical",
+    "title": "Introduction to Optimisation",
+    "section": "Section 3: Optimization via Derivatives (Analytical)",
+    "text": "Section 3: Optimization via Derivatives (Analytical)\nTo locate the minimum value of our quadratic function analytically, we find the point where the first derivative is zero: \\[ \\frac{df}{dp} = 2 a p + b = 0 \\]\nLet’s define this derivative function.\n\n# Exercise: Define the analytical derivative df/dp\ndef df(p):\n  # YOUR CODE HERE\n  return 2 * a * p + b"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#section-4-root-finding-via-bisection",
+    "href": "opt/opt_B1_intro.html#section-4-root-finding-via-bisection",
+    "title": "Introduction to Optimisation",
+    "section": "Section 4: Root-Finding via Bisection",
+    "text": "Section 4: Root-Finding via Bisection\nThe Bisection Method is a robust root-finding algorithm. It works by repeatedly bisecting an interval and selecting the subinterval in which the root must lie.\nWe will use SciPy’s built-in bisect function to find the root of the derivative \\(df/dp = 0\\) in the interval \\([-2, 2]\\).\n\n# Exercise: Find the root of df on the interval [-2.0, 2.0] using bisect\noptimal_p_bisect = opt.bisect(df, -2.0, 2.0)\nprint(\"Optimal p (Bisection):\", optimal_p_bisect)\n\nOptimal p (Bisection): 0.7378378378361958\n\n\n\nExercise 3: Lambda Expressions\nInstead of defining a complete function block with def, we can define an in-line anonymous function using lambda in Python.\nComplete the bisection call using a lambda function that evaluates \\(2ap + b\\) directly.\n\n# Exercise: Use a lambda function to compute the derivative inside the bisect method\n# Hint: lambda x: ...\noptimal_p_lambda = opt.bisect(lambda x: 2 * a * x + b, -2.0, 2.0)\nprint(\"Optimal p (Lambda Bisection):\", optimal_p_lambda)\n\nOptimal p (Lambda Bisection): 0.7378378378361958\n\n\n\n\nTracking the Solver Steps\nLet’s inspect how the bisection method zooms in on the optimal parameter step-by-step. Run the cell below to print the evaluated points.\n\ndef printreturn(a,b):\n  print(f\"Evaluating: f({a})={b}\")\n  return b\n\nopt.bisect(lambda x: printreturn(x,2 * a * x + b), -2, 2)\n\nEvaluating: f(-2.0)=-28.942857142857136\nEvaluating: f(2.0)=13.34285714285713\nEvaluating: f(0.0)=-7.8000000000000025\nEvaluating: f(1.0)=2.7714285714285634\nEvaluating: f(0.5)=-2.5142857142857196\nEvaluating: f(0.75)=0.1285714285714219\nEvaluating: f(0.625)=-1.1928571428571484\nEvaluating: f(0.6875)=-0.5321428571428637\nEvaluating: f(0.71875)=-0.20178571428572045\nEvaluating: f(0.734375)=-0.03660714285714928\nEvaluating: f(0.7421875)=0.04598214285713631\nEvaluating: f(0.73828125)=0.004687499999993072\nEvaluating: f(0.736328125)=-0.015959821428578103\nEvaluating: f(0.7373046875)=-0.005636160714292515\nEvaluating: f(0.73779296875)=-0.0004743303571492774\nEvaluating: f(0.738037109375)=0.0021065848214218974\nEvaluating: f(0.7379150390625)=0.00081612723213631\nEvaluating: f(0.73785400390625)=0.0001708984374930722\nEvaluating: f(0.737823486328125)=-0.0001517159598281026\nEvaluating: f(0.7378387451171875)=9.591238832484805e-06\nEvaluating: f(0.7378311157226562)=-7.106236049736481e-05\nEvaluating: f(0.7378349304199219)=-3.073556083244e-05\nEvaluating: f(0.7378368377685547)=-1.0572160999977598e-05\nEvaluating: f(0.7378377914428711)=-4.904610833023071e-07\nEvaluating: f(0.7378382682800293)=4.550388874591249e-06\nEvaluating: f(0.7378380298614502)=2.029963895644471e-06\nEvaluating: f(0.7378379106521606)=7.697514057269927e-07\nEvaluating: f(0.7378378510475159)=1.3964516121234283e-07\nEvaluating: f(0.7378378212451935)=-1.7540796104498213e-07\nEvaluating: f(0.7378378361463547)=-1.788140036040886e-08\nEvaluating: f(0.7378378435969353)=6.088188087005619e-08\nEvaluating: f(0.737837839871645)=2.1500240698912876e-08\nEvaluating: f(0.7378378380089998)=1.8094201692520073e-09\nEvaluating: f(0.7378378370776772)=-8.035989651489217e-09\nEvaluating: f(0.7378378375433385)=-3.113284741118605e-09\nEvaluating: f(0.7378378377761692)=-6.519327300225086e-10\nEvaluating: f(0.7378378378925845)=5.787441637039592e-10\nEvaluating: f(0.7378378378343768)=-3.659383907006486e-11\nEvaluating: f(0.7378378378634807)=2.710747182277373e-10\nEvaluating: f(0.7378378378489288)=1.1724043957883623e-10\nEvaluating: f(0.7378378378416528)=4.0323300254385686e-11\nEvaluating: f(0.7378378378380148)=1.864286502950563e-12\nEvaluating: f(0.7378378378361958)=-1.736477628355715e-11\n\n\n0.7378378378361958"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#section-5-direct-function-optimisation",
+    "href": "opt/opt_B1_intro.html#section-5-direct-function-optimisation",
+    "title": "Introduction to Optimisation",
+    "section": "Section 5: Direct Function Optimisation",
+    "text": "Section 5: Direct Function Optimisation\nOften, calculating the analytical derivative is difficult or impossible. In these cases, we can use numerical optimization solvers directly on the objective function \\(f(p)\\).\nWe will use SciPy’s general-purpose solver, minimize().\n\n# Exercise: Call scipy.optimize.minimize on the objective function 'f', starting with an initial guess of 0\nres = opt.minimize(f, 0)\n\nprint(\"Full optimizer result structure:\\n\", res)\nprint(\"\\nOptimal point vector (res.x):\", res.x)\nprint(\"Optimal value (float scalar):\", res.x[0])\n\nFull optimizer result structure:\n   message: Optimization terminated successfully.\n  success: True\n   status: 0\n      fun: -2.648996138996135\n        x: [ 7.378e-01]\n      nit: 2\n      jac: [ 2.980e-08]\n hess_inv: [[ 9.459e-02]]\n     nfev: 6\n     njev: 3\n\nOptimal point vector (res.x): [0.73783783]\nOptimal value (float scalar): 0.7378378324259234\n\n\n\nExercise 4: Tracing direct minimization evaluations\nLet’s run the direct optimization with printed output tracking to observe how many function evaluations the solver makes.\n\n# Exercise: Run the minimize solver, tracking evaluations with printreturn\nopt.minimize(lambda x : printreturn(x,f(x)), 0)\n\nEvaluating: f([0.])=[0.22857143]\nEvaluating: f([1.49011612e-08])=[0.22857131]\nEvaluating: f([1.01])=[-2.25747143]\nEvaluating: f([1.01000001])=[-2.25747139]\nEvaluating: f([0.73783783])=[-2.64899614]\nEvaluating: f([0.73783785])=[-2.64899614]\n\n\n  message: Optimization terminated successfully.\n  success: True\n   status: 0\n      fun: -2.648996138996135\n        x: [ 7.378e-01]\n      nit: 2\n      jac: [ 2.980e-08]\n hess_inv: [[ 9.459e-02]]\n     nfev: 6\n     njev: 3"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#section-6-analyzing-the-hessian",
+    "href": "opt/opt_B1_intro.html#section-6-analyzing-the-hessian",
+    "title": "Introduction to Optimisation",
+    "section": "Section 6: Analyzing the Hessian",
+    "text": "Section 6: Analyzing the Hessian\nFor a 1D quadratic function \\(f(x) = ax^2 + bx + c\\), the second derivative (the Hessian matrix in higher dimensions) is: \\[ \\frac{d^2f}{dx^2} = 2a \\]\nThe inverse Hessian at the optimum is therefore: \\[ H^{-1} = \\frac{1}{2a} \\]\nCompare the analytical \\(1/(2a)\\) with the numerical inverse Hessian hess_inv returned by minimize() below.\n\n# Exercise: Print the analytical inverse Hessian and compare with res.hess_inv\nprint(\"Analytical 1/(2a):\", 1 / (2 * a))\nprint(\"Solver's estimated inverse Hessian:\\n\", res.hess_inv)\n\nAnalytical 1/(2a): 0.09459459459459464\nSolver's estimated inverse Hessian:\n [[0.09459459]]"
+  },
+  {
+    "objectID": "opt/opt_B1_intro.html#conclusion",
+    "href": "opt/opt_B1_intro.html#conclusion",
+    "title": "Introduction to Optimisation",
+    "section": "Conclusion",
+    "text": "Conclusion\nCongratulations on completing this introductory lab on Optimization! You now know how to: 1. Load and visualize experimental datasets. 2. Perform polynomial fitting using numpy. 3. Solve optimization problems numerically via interval bisection root-finding. 4. Use professional optimization routines with scipy.optimize.minimize."
+  },
+  {
     "objectID": "opt/opt_6_Example.html",
     "href": "opt/opt_6_Example.html",
     "title": "TTB948 Engineering Analysis and Optimisation",
@@ -270,7 +270,7 @@
     "href": "opt/opt_6_Example.html#leaf-spring-mechanical-model-ivp-formulation",
     "title": "TTB948 Engineering Analysis and Optimisation",
     "section": "Leaf Spring Mechanical Model (IVP Formulation)",
-    "text": "Leaf Spring Mechanical Model (IVP Formulation)\nWe model half of the leaf spring as a cantilever beam of length \\(L\\) clamped at the center (\\(x = 0\\)) with a point load \\(F\\) acting downwards at the tip (\\(x = L\\)).\n\nGoverning Equations\nUsing Euler-Bernoulli beam theory, the curvature of the beam is related to the bending moment \\(M(x)\\):\n\\[\\frac{d^2 w}{dx^2} = \\frac{M(x)}{E I(x)}\\]\nWhere: * \\(w(x)\\) is the deflection of the spring at position \\(x\\). * \\(M(x) = F(L - x)\\) is the bending moment. * \\(E\\) is the Young’s Modulus of the material. * \\(I(x) = \\frac{b \\cdot h(x)^3}{12}\\) is the second moment of area for a rectangular cross-section of width \\(b\\) and thickness \\(h(x)\\).\n\n\nState-Space Representation for IVP\nBecause this is a second order ordinary differential equations, and our solvers are designed for first order equations, we need to reformulate the problem. We do this by introducing a second variable, the derivate of the deflection (or slope):\n\n\\(y_0 = w(x)\\) (Deflection)\n\\(y_1 = w'(x)\\) (Slope)\n\nThis yields the system of first-order ODEs:\n\\[\\frac{d y_0}{dx} = y_1\\] \\[\\frac{d y_1}{dx} = \\frac{12 F (L - x)}{E b \\cdot h(x)^3}\\]\nWith initial conditions at the clamped center (\\(x=0\\)): \\[y_0(0) = 0, \\quad y_1(0) = 0\\]\nNow we can define this function in Python and solve it.\n\n# Engineering parameters\nE = 210e9       # Young's modulus for steel (Pa)\nb = 0.05        # Width of the leaf spring (m)\nL = 0.5         # Half-length of the leaf spring (m)\nF = 3000        # Applied force at the tip (N)\n\n# Discrete control points defining the thickness profile\n# x_points: positions from center (0) to tip (L)\n# h_points: thickness values at those points (m)\nx_points = np.linspace(0, L, 5)\nh_points = np.array([0.015, 0.013, 0.011, 0.009, 0.007])  # Example profile tapering outwards\n\ndef get_thickness(x):\n    \"\"\"Linearly interpolate the thickness h at any point x along the spring.\"\"\"\n    return np.interp(x, x_points, h_points)\n\ndef leaf_spring_ode(x, y):\n    \"\"\"\n    Defines the system of ODEs:\n    y[0] = deflection (w)\n    y[1] = slope (dw/dx)\n    \"\"\"\n    w, theta = y[0], y[1]\n    h = get_thickness(x)\n    I = (b * h**3) / 12.0\n\n    dw_dx = theta\n    dtheta_dx = F * (L - x) / (E * I)\n\n    return [dw_dx, dtheta_dx]\n\n# Initial conditions at x = 0 (clamped end)\ny0 = [0.0, 0.0]\n\n# Integrate from x = 0 to x = L\nx_span = (0, L)\nx_eval = np.linspace(0, L, 200)\n\nsol = solve_ivp(leaf_spring_ode, x_span, y0, t_eval=x_eval, method='RK45')\n\n# Plot Thickness Profile\nplt.figure(figsize=(10, 6))\nplt.fill_between(sol.t, get_thickness(sol.t)*1000/2, -get_thickness(sol.t)*1000/2, color='gray', alpha=0.5, label='Spring Profile')\nplt.set_ylabel('Thickness (mm)')\nplt.set_title('Leaf Spring Profile and Calculated Deflection under 3kN Load')\nplt.grid(True)\nplt.legend()\nplt.show()\n\n# Plot Deflection\nplt.figure(figsize=(10, 6))\nplt.plot(sol.t, sol.y[0] * 1000, 'b-', linewidth=2, label='Deflection (w)')\nplt.set_xlabel('Distance from Center (m)')\nplt.set_ylabel('Deflection (mm)')\nplt.grid(True)\nplt.legend()\nplt.show()\n\n# Plot Thickness Profile\nplt.figure(figsize=(10, 6))\nplt.fill_between(sol.t, get_thickness(sol.t)*1000/2 + sol.y[0] * 1000, -get_thickness(sol.t)*1000/2 + sol.y[0] * 1000, color='gray', alpha=0.5, label='Spring Profile')\nplt.set_ylabel('Thickness (mm)')\nplt.set_title('Leaf Spring Profile and Calculated Deflection under 3kN Load')\nplt.grid(True)\nplt.legend()\nplt.show()\n\nprint(f\"Maximum Deflection at Tip: {sol.y[0][-1]*1000:.2f} mm\")\n\n\n\n\n\n\n\n\nMaximum Deflection at Tip: 72.49 mm"
+    "text": "Leaf Spring Mechanical Model (IVP Formulation)\nWe model half of the leaf spring as a cantilever beam of length \\(L\\) clamped at the center (\\(x = 0\\)) with a point load \\(F\\) acting downwards at the tip (\\(x = L\\)).\n\nGoverning Equations\nUsing Euler-Bernoulli beam theory, the curvature of the beam is related to the bending moment \\(M(x)\\):\n\\[\\frac{d^2 w}{dx^2} = \\frac{M(x)}{E I(x)}\\]\nWhere: * \\(w(x)\\) is the deflection of the spring at position \\(x\\). * \\(M(x) = F(L - x)\\) is the bending moment. * \\(E\\) is the Young’s Modulus of the material. * \\(I(x) = \\frac{b \\cdot h(x)^3}{12}\\) is the second moment of area for a rectangular cross-section of width \\(b\\) and thickness \\(h(x)\\).\n\n\nState-Space Representation for IVP\nBecause this is a second order ordinary differential equations, and our solvers are designed for first order equations, we need to reformulate the problem. We do this by introducing a second variable, the derivate of the deflection (or slope):\n\n\\(y_0 = w(x)\\) (Deflection)\n\\(y_1 = w'(x)\\) (Slope)\n\nThis yields the system of first-order ODEs:\n\\[\\frac{d y_0}{dx} = y_1\\] \\[\\frac{d y_1}{dx} = \\frac{12 F (L - x)}{E b \\cdot h(x)^3}\\]\nWith initial conditions at the clamped center (\\(x=0\\)): \\[y_0(0) = 0, \\quad y_1(0) = 0\\]\nNow we can define this function in Python and solve it.\n\n# Engineering parameters\nE = 210e9       # Young's modulus for steel (Pa)\nb = 0.05        # Width of the leaf spring (m)\nL = 0.5         # Half-length of the leaf spring (m)\nF = 3000        # Applied force at the tip (N)\n\n# Discrete control points defining the thickness profile\n# x_points: positions from center (0) to tip (L)\n# h_points: thickness values at those points (m)\nx_points = np.linspace(0, L, 5)\nh_points = np.array([0.015, 0.013, 0.011, 0.009, 0.007])  # Example profile tapering outwards\n\ndef get_thickness(x):\n    \"\"\"Linearly interpolate the thickness h at any point x along the spring.\"\"\"\n    return np.interp(x, x_points, h_points)\n\ndef leaf_spring_ode(x, y):\n    \"\"\"\n    Defines the system of ODEs:\n    y[0] = deflection (w)\n    y[1] = slope (dw/dx)\n    \"\"\"\n    w, theta = y[0], y[1]\n    h = get_thickness(x)\n    I = (b * h**3) / 12.0\n\n    dw_dx = theta\n    dtheta_dx = F * (L - x) / (E * I)\n\n    return [dw_dx, dtheta_dx]\n\n# Initial conditions at x = 0 (clamped end)\ny0 = [0.0, 0.0]\n\n# Integrate from x = 0 to x = L\nx_span = (0, L)\nx_eval = np.linspace(0, L, 200)\n\nsol = solve_ivp(leaf_spring_ode, x_span, y0, t_eval=x_eval, method='RK45')\n\n# Plot Thickness Profile\nplt.figure(figsize=(10, 6))\nplt.fill_between(sol.t, get_thickness(sol.t)*1000/2, -get_thickness(sol.t)*1000/2, color='gray', alpha=0.5, label='Spring Profile')\nplt.ylabel('Thickness (mm)')\nplt.title('Leaf Spring Profile and Calculated Deflection under 3kN Load')\nplt.grid(True)\nplt.legend()\nplt.show()\n\n# Plot Deflection\nplt.figure(figsize=(10, 6))\nplt.plot(sol.t, sol.y[0] * 1000, 'b-', linewidth=2, label='Deflection (w)')\nplt.xlabel('Distance from Center (m)')\nplt.ylabel('Deflection (mm)')\nplt.grid(True)\nplt.legend()\nplt.show()\n\n# Plot Thickness Profile\nplt.figure(figsize=(10, 6))\nplt.fill_between(sol.t, get_thickness(sol.t)*1000/2 + sol.y[0] * 1000, -get_thickness(sol.t)*1000/2 + sol.y[0] * 1000, color='gray', alpha=0.5, label='Spring Profile')\nplt.ylabel('Thickness (mm)')\nplt.title('Leaf Spring Profile and Calculated Deflection under 3kN Load')\nplt.grid(True)\nplt.legend()\nplt.show()\n\nprint(f\"Maximum Deflection at Tip: {sol.y[0][-1]*1000:.2f} mm\")\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMaximum Deflection at Tip: 72.49 mm"
   },
   {
     "objectID": "opt/opt_6_Example.html#fuel-tank-example",

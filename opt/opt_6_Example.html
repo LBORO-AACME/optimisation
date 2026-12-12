@@ -269,7 +269,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<div id="D0KM5vApq2pr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:35}}" data-outputid="5d86128d-919c-4b6f-89bf-06961819af41" data-execution_count="5">
+<div id="D0KM5vApq2pr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:35}}" data-outputid="5d86128d-919c-4b6f-89bf-06961819af41">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">str</span>(datetime.today())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
@@ -300,7 +300,7 @@ window.Quarto = {
 <section id="set-up-python" class="level2">
 <h2 class="anchored" data-anchor-id="set-up-python">Set-up Python</h2>
 <p>This code sets up our Python environment. Note that pymoo may not be installed, and we have to do that first.</p>
-<div id="9194755d-a1e2-4055-b449-802d26d2a785" class="cell" data-editable="true" data-tags="[]" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="b05fcfbd-1cc1-4ffb-fef3-e72b45e6a4d7" data-execution_count="6">
+<div id="9194755d-a1e2-4055-b449-802d26d2a785" class="cell" data-editable="true" data-tags="[]" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="b05fcfbd-1cc1-4ffb-fef3-e72b45e6a4d7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sym</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -385,7 +385,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <p><span class="math display">\[\frac{d y_0}{dx} = y_1\]</span> <span class="math display">\[\frac{d y_1}{dx} = \frac{12 F (L - x)}{E b \cdot h(x)^3}\]</span></p>
 <p>With initial conditions at the clamped center (<span class="math inline">\(x=0\)</span>): <span class="math display">\[y_0(0) = 0, \quad y_1(0) = 0\]</span></p>
 <p>Now we can define this function in Python.</p>
-<div id="e0f43e89" class="cell" data-execution_count="7">
+<div id="e0f43e89" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Engineering parameters</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> <span class="fl">210e9</span>       <span class="co"># Young's modulus for steel (Pa)</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="fl">0.05</span>        <span class="co"># Width of the leaf spring (m)</span></span>
@@ -423,7 +423,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <p>Because we know the behavior at the clamped center (<span class="math inline">\(x=0\)</span><span class="math inline">\(x=0\)</span>), we can set up Initial Conditions:</p>
 <p><span class="math inline">\(y_0(0) = 0\)</span><span class="math inline">\(y_0(0) = 0\)</span>: The spring cannot move up or down at the clamp. <span class="math inline">\(y_1(0) = 0\)</span><span class="math inline">\(y_1(0) = 0\)</span>: The spring must stay perfectly horizontal at the clamp. Using these initial conditions y0 = [0.0, 0.0], we use SciPy’s solve_ivp with an explicit Runge-Kutta formula of order 5(4) (RK45 method) to integrate step-by-step from the center (<span class="math inline">\(x=0\)</span><span class="math inline">\(x=0\)</span>) to the tip (<span class="math inline">\(x=L\)</span><span class="math inline">\(x=L\)</span>).</p>
 <p>During integration, the algorithm dynamically queries get_thickness(x) to interpolate the local spring thickness <span class="math inline">\(h(x)\)</span><span class="math inline">\(h(x)\)</span>, computes the curvature, and updates the deflection <span class="math inline">\(y_0\)</span><span class="math inline">\(y_0\)</span> and slope <span class="math inline">\(y_1\)</span><span class="math inline">\(y_1\)</span> at each step.</p>
-<div id="xzydEtV9I8aP" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:549}}" data-outputid="640f5fc8-3cd8-4b1d-9256-8612217f3f50" data-execution_count="8">
+<div id="xzydEtV9I8aP" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:549}}" data-outputid="640f5fc8-3cd8-4b1d-9256-8612217f3f50">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Initial conditions at x = 0 (clamped end)</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>y0 <span class="op">=</span> [<span class="fl">0.0</span>, <span class="fl">0.0</span>]</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -506,7 +506,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">### Optimization Goals:</span></span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Minimize Mass/Volume:** Calculated by integrating the thickness profile along the length (using trapezoidal integration).</span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Minimize Maximum Deflection:** Calculated using our <span class="in">`get_max_deflection`</span> function (representing maximum stiffness).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="75f79c06" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:356}}" data-outputid="2a137fa7-9ea9-442b-8c98-701edd0e4906" data-execution_count="26">
+<div id="75f79c06" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:356}}" data-outputid="2a137fa7-9ea9-442b-8c98-701edd0e4906">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pymoo.core.problem <span class="im">import</span> ElementwiseProblem</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pymoo.algorithms.moo.nsga2 <span class="im">import</span> NSGA2</span>
@@ -663,7 +663,7 @@ Requirement already satisfied: wrapt&lt;3,&gt;=1.16 in /usr/local/lib/python3.13
 </div>
 </div>
 </div>
-<div id="7c451459" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:426}}" data-outputid="f6bf7d76-790a-4415-9380-61c7a94b7e73" data-execution_count="27">
+<div id="7c451459" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:426}}" data-outputid="f6bf7d76-790a-4415-9380-61c7a94b7e73">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the resulting Pareto Front</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert Volume to Mass (approx. density of steel = 7850 kg/m^3) and deflection to mm</span></span>
@@ -717,7 +717,7 @@ The above exception was the direct cause of the following exception:
 <section id="wing-size-pareto-front" class="level2">
 <h2 class="anchored" data-anchor-id="wing-size-pareto-front">Wing size Pareto front</h2>
 <p>Note how easy it is to use arrays in Python - this is much easier than MATLAB. For this to work, you need to keep your variables separate. (Unlike the optimisation, which expects a vector, so an adaptor function is a good idea.)</p>
-<div id="y7d_122GnizC" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:564}}" data-outputid="c3b7304b-57e2-4150-9648-dbc19b56f0d9" data-execution_count="12">
+<div id="y7d_122GnizC" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:564}}" data-outputid="c3b7304b-57e2-4150-9648-dbc19b56f0d9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>s_vals, c_vals <span class="op">=</span> np.mgrid[<span class="dv">12</span>:<span class="dv">40</span>:<span class="dv">1</span>, <span class="dv">2</span>:<span class="dv">6</span>:<span class="fl">0.1</span>]</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>Fw <span class="op">=</span> wing1(s_vals,c_vals)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>Fd <span class="op">=</span> wing2(s_vals,c_vals)</span>
@@ -755,7 +755,7 @@ The above exception was the direct cause of the following exception:
 <section id="evolutionary-strategies" class="level2">
 <h2 class="anchored" data-anchor-id="evolutionary-strategies">Evolutionary strategies</h2>
 <p>Enumeration is not very efficient, especially in higher dimensions. Evolutionary algorithms can usually provide a faster solution.</p>
-<div id="UcP7GUAoJtnF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:1000}}" data-outputid="8a3f9333-f38d-4f6c-ebe9-5fbb6c2250d2" data-execution_count="13">
+<div id="UcP7GUAoJtnF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:1000}}" data-outputid="8a3f9333-f38d-4f6c-ebe9-5fbb6c2250d2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pymoo.core.problem <span class="im">import</span> ElementwiseProblem</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pymoo.algorithms.moo.nsga3 <span class="im">import</span> NSGA3</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pymoo.util.ref_dirs <span class="im">import</span> get_reference_directions</span>
@@ -836,7 +836,7 @@ The above exception was the direct cause of the following exception:
 <h2 class="anchored" data-anchor-id="pareto-optimal-paramaters">Pareto optimal paramaters</h2>
 <p>The analytical solution is</p>
 <p><span class="math display">\[ c^* = \frac{2}{3} \frac{k_1}{k_2} \frac{F_B^2}{s^{*3}} \]</span></p>
-<div id="Yq-Y6encV-TS" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:568}}" data-outputid="30014f35-27f9-4a7d-86a0-36673b72ba5f" data-execution_count="14">
+<div id="Yq-Y6encV-TS" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:568}}" data-outputid="30014f35-27f9-4a7d-86a0-36673b72ba5f">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>s_analytical <span class="op">=</span> np.linspace(<span class="dv">12</span>, <span class="dv">39</span>, <span class="dv">500</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>c_analytical <span class="op">=</span> (<span class="dv">2</span> <span class="op">*</span> k1 <span class="op">*</span> FB<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> (<span class="dv">3</span> <span class="op">*</span> k2 <span class="op">*</span> s_analytical<span class="op">**</span><span class="dv">3</span>)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -860,7 +860,7 @@ The above exception was the direct cause of the following exception:
 <section id="numerical-solution" class="level2">
 <h2 class="anchored" data-anchor-id="numerical-solution">Numerical solution</h2>
 <p>Finally, numerical solutions are possible using several relative cost.</p>
-<div id="3Sm1stMDLrif" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:1000}}" data-outputid="64f0c3b7-6279-4f53-bafd-73aa5698c178" data-execution_count="15">
+<div id="3Sm1stMDLrif" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:1000}}" data-outputid="64f0c3b7-6279-4f53-bafd-73aa5698c178">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the scalarized objective function</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scalarized_objective(x, alpha):</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    s, c <span class="op">=</span> x[<span class="dv">0</span>], x[<span class="dv">1</span>]</span>
@@ -936,7 +936,7 @@ The above exception was the direct cause of the following exception:
 <p>and a scalarised total cost:</p>
 <p><span class="math display">\[ J = c_a J_a + c_b J_b \]</span></p>
 <p>All powers are in kW, costs in £/h.</p>
-<div id="d636667f-54f1-476c-b8c9-e48ac8dffdc9" class="cell" data-editable="true" data-tags="[]" data-execution_count="16">
+<div id="d636667f-54f1-476c-b8c9-e48ac8dffdc9" class="cell" data-editable="true" data-tags="[]">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Ja(P):</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">5</span> <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>P <span class="op">+</span> <span class="fl">0.008</span><span class="op">*</span>P<span class="op">**</span><span class="dv">2</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Jb(P):</span>
@@ -946,7 +946,7 @@ The above exception was the direct cause of the following exception:
 <section id="plot-the-cost-function" class="level2">
 <h2 class="anchored" data-anchor-id="plot-the-cost-function">Plot The Cost Function</h2>
 <p>Now, we want to plot this function.</p>
-<div id="2TGfZZv4c1zn" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:472}}" data-outputid="a148e5a4-7e12-4e5e-a4c4-d31926c6862a" data-execution_count="17">
+<div id="2TGfZZv4c1zn" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:472}}" data-outputid="a148e5a4-7e12-4e5e-a4c4-d31926c6862a">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>Pa <span class="op">=</span> np.linspace(<span class="dv">0</span>,<span class="dv">100</span>)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>Pb <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">30</span>,<span class="dv">100</span>)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>plt.plot(Pa,Ja(Pa),label<span class="op">=</span><span class="st">"Engine"</span>)</span>
@@ -970,7 +970,7 @@ The above exception was the direct cause of the following exception:
 <h2 class="anchored" data-anchor-id="scalarisation">Scalarisation</h2>
 <p>Let us assume that a kWh from fuel is 20p, and a kWh electric is 10p. Or maybe the electric is 40p or 80p? <span class="math display">\[ c_a = 0.2 \]</span> <span class="math display">\[ c_b = 0.1 \]</span></p>
 <p>We will look at <span class="math display">\[ P=50 kW \]</span>.</p>
-<div id="65f849e8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:552}}" data-outputid="6dc0e41f-b2d1-4140-90b3-bd7dd467cb88" data-execution_count="18">
+<div id="65f849e8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:552}}" data-outputid="6dc0e41f-b2d1-4140-90b3-bd7dd467cb88">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1021,7 +1021,7 @@ The above exception was the direct cause of the following exception:
 <p><span class="math display">\[ J'(p) = 0 \]</span></p>
 <p>or</p>
 <p><span class="math display">\[c_a J'_a(p) = - c_b J'_b(p) \]</span></p>
-<div id="c21136b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:549}}" data-outputid="37bd063e-17d6-43e6-a668-3652b2b5063f" data-execution_count="19">
+<div id="c21136b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:549}}" data-outputid="37bd063e-17d6-43e6-a668-3652b2b5063f">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dJa(P):</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">2</span><span class="op">*</span><span class="fl">0.008</span><span class="op">*</span>P</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dJb(P):</span>
@@ -1054,7 +1054,7 @@ The above exception was the direct cause of the following exception:
 <h2 class="anchored" data-anchor-id="travel-speed">Travel speed</h2>
 <p><span class="math display">\[ J_1 = k_1 v^2 \]</span> <span class="math display">\[ J_2 = \frac{d}{v} \]</span></p>
 <p><span class="math display">\[ d = 1000 km \]</span> <span class="math display">\[ k_1 = 5\cdot 10^{-5} £ \frac{s^2}{m^2} \]</span></p>
-<div id="Y1ngJ3onrGJd" class="cell" data-execution_count="20">
+<div id="Y1ngJ3onrGJd" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> J1(v):</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fl">5E-5</span> <span class="op">*</span> v<span class="op">**</span><span class="dv">2</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> J2(v):</span>
@@ -1063,7 +1063,7 @@ The above exception was the direct cause of the following exception:
 </section>
 <section id="scalarisation-1" class="level2">
 <h2 class="anchored" data-anchor-id="scalarisation-1">Scalarisation</h2>
-<div id="X4KAYkmOwH1N" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:547}}" data-outputid="206231d6-ee4f-4bea-c271-fecb262c3bc9" data-execution_count="21">
+<div id="X4KAYkmOwH1N" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:547}}" data-outputid="206231d6-ee4f-4bea-c271-fecb262c3bc9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.linspace(<span class="dv">700</span>,<span class="dv">900</span>,<span class="dv">100</span>)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1088,7 +1088,7 @@ The above exception was the direct cause of the following exception:
 <section id="pareto-frontier-of-travel-speed" class="level2">
 <h2 class="anchored" data-anchor-id="pareto-frontier-of-travel-speed">Pareto Frontier of Travel Speed</h2>
 <p>By plotting the two objectives against each other (<span class="math inline">\(J_2\)</span> vs <span class="math inline">\(J_1\)</span>), we can visualize the Pareto front. Every point on this curve represents an optimal compromise for a specific time-cost valuation.</p>
-<div id="GJ3UnxFezCWz" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:542}}" data-outputid="d1bd1c17-8657-4ca8-f9f0-88d12eaa5c35" data-execution_count="22">
+<div id="GJ3UnxFezCWz" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:542}}" data-outputid="d1bd1c17-8657-4ca8-f9f0-88d12eaa5c35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>plt.plot(J1(v), J2(v), linewidth<span class="op">=</span><span class="dv">2</span>)</span>
@@ -1109,7 +1109,7 @@ The above exception was the direct cause of the following exception:
 </section>
 <section id="optimisation" class="level2">
 <h2 class="anchored" data-anchor-id="optimisation">Optimisation</h2>
-<div id="e6rAO3jQRllF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="c3c0ef52-d912-4320-8d1a-7120ac6434b8" data-execution_count="23">
+<div id="e6rAO3jQRllF" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;}}" data-outputid="c3c0ef52-d912-4320-8d1a-7120ac6434b8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> <span class="kw">lambda</span> v: J1(v) <span class="op">+</span> <span class="dv">100</span><span class="op">*</span>J2(v)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>pstar <span class="op">=</span> opt.minimize(J,np.array([<span class="dv">700</span>]))</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>pstar</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1127,38 +1127,105 @@ The above exception was the direct cause of the following exception:
 </div>
 </div>
 </section>
-<section id="sensitivity-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="sensitivity-analysis">Sensitivity analysis</h2>
-<p>Again, we can vary the cost to explore different relationships. In this case, we are interested in the best speed depending on the time cost.</p>
-<div id="8a053428" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;colab&quot;,&quot;value&quot;:{&quot;base_uri&quot;:&quot;https://localhost:8080/&quot;,&quot;height&quot;:564}}" data-outputid="d76f238c-e62a-4a32-b182-61efa7237cbd" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>time_costs <span class="op">=</span> np.linspace(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">100</span>)</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>optimal_speeds <span class="op">=</span> []</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate optimal speed for each time cost</span></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c_time <span class="kw">in</span> time_costs:</span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Define the objective function with the specific time cost</span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    J_temp <span class="op">=</span> <span class="kw">lambda</span> v: J1(v) <span class="op">+</span> c_time <span class="op">*</span> J2(v)</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Minimize starting from a reasonable guess (e.g., 700 km/h)</span></span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> opt.minimize(J_temp, np.array([<span class="fl">700.0</span>]))</span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    optimal_speeds.append(res.x[<span class="dv">0</span>])</span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the relationship between time cost and optimal speed</span></span>
-<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
-<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>plt.plot(time_costs, optimal_speeds, <span class="st">'b-'</span>, linewidth<span class="op">=</span><span class="fl">2.5</span>)</span>
-<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Time Cost (£/h)"</span>)</span>
-<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Optimal Speed $v^*$ (km/h)"</span>)</span>
-<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Optimal Speed as a Function of Time Cost"</span>)</span>
-<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
-<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="opt_6_Example_files/figure-html/cell-23-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
+<section id="review-of-modelling" class="level2">
+<h2 class="anchored" data-anchor-id="review-of-modelling">Review of Modelling</h2>
+<section id="formulating-the-problem-from-geometry-to-math" class="level3">
+<h3 class="anchored" data-anchor-id="formulating-the-problem-from-geometry-to-math">Formulating the Problem (From Geometry to Math)</h3>
+<p><strong>Key Takeaway:</strong> Every physical dimension you keep adds a mesh axis; adding time adds one more (<span class="math inline">\(N + 1\)</span>).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Total Dim.</th>
+<th style="text-align: left;">Static / Steady-State (+0)</th>
+<th style="text-align: left;">Dynamic / Transient (+1)</th>
+<th style="text-align: left;">Resulting Math</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>0D</strong></td>
+<td style="text-align: left;"><strong>0D Static</strong> <em>(Lumped balance)</em></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>Algebraic</strong> (<span class="math inline">\(Ax = b\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1D</strong></td>
+<td style="text-align: left;"><strong>1D Static</strong> <em>(Beams, pipes)</em></td>
+<td style="text-align: left;"><strong>0D Dynamic</strong> <em>(Lumped thermal/ODE)</em></td>
+<td style="text-align: left;"><strong>1D ODEs</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>2D</strong></td>
+<td style="text-align: left;"><strong>2D Static</strong> <em>(Cross-sections, shells)</em></td>
+<td style="text-align: left;"><strong>1D Dynamic</strong> <em>(Wave/pipe flow)</em></td>
+<td style="text-align: left;"><strong>2D PDEs</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>3D</strong></td>
+<td style="text-align: left;"><strong>3D Static</strong> <em>(Full CAD geometry)</em></td>
+<td style="text-align: left;"><strong>2D Dynamic</strong> <em>(Surface/shell transients)</em></td>
+<td style="text-align: left;"><strong>3D PDEs</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>4D</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>3D Dynamic</strong> <em>(Full transient 3D)</em></td>
+<td style="text-align: left;"><strong>4D PDEs</strong></td>
+</tr>
+</tbody>
+</table>
 </section>
+</section>
+<section id="slide-2-solving-the-problem-solver-complexity" class="level1">
+<h1>Slide 2: Solving the Problem (Solver Complexity)</h1>
+<p><strong>Key Takeaway:</strong> Dimensionality sets your memory footprint; non-linearity and boundary coupling set your solver pain.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Total Dim.</th>
+<th style="text-align: left;">Easy / Marching &amp; Linear <em>(Fast, predictable convergence)</em></th>
+<th style="text-align: left;">Hard / Coupled &amp; Non-Linear <em>(Iterative, stiff, or chaotic)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>0</strong></td>
+<td style="text-align: left;"><strong>[0D Static]</strong> Lumped Physical Models <br> Regression Models</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>[1D Static]</strong> Initial Value Problems (IVP)<br><strong>[0D Dynamic]</strong> Non-stiff smooth ODEs</td>
+<td style="text-align: left;"><strong>[1D Static]</strong> Boundary Value Problems (BVP)<br><strong>[0D Dynamic]</strong> Stiff ODEs (multi-timescale)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>[2D Static]</strong> Linear diffusion / elasticity<br><strong>[1D Dynamic]</strong> Linear wave propagation</td>
+<td style="text-align: left;"><strong>[2D Static]</strong> Non-linear contact / separation<br><strong>[1D Dynamic]</strong> Shocks &amp; water hammer</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>3</strong></td>
+<td style="text-align: left;"><strong>[3D Static]</strong> Linear FEA / Laminar CFD<br><strong>[2D Dynamic]</strong> Unsteady laminar / Modal</td>
+<td style="text-align: left;"><strong>[3D Static]</strong> Steady RANS turbulence / Plasticity<br><strong>[2D Dynamic]</strong> 2D turbulence / Phase change</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>4</strong></td>
+<td style="text-align: left;"><strong>[3D Dynamic]</strong> Unsteady laminar / Acoustics</td>
+<td style="text-align: left;"><strong>[3D Dynamic]</strong> Scale-resolving turbulence (LES/DNS) / FSI</td>
+</tr>
+</tbody>
+</table>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
 <p>We have seen that several objectives are common.</p>
@@ -1167,6 +1234,7 @@ The above exception was the direct cause of the following exception:
 <p>At the end of the day, it is a judgement call.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

@@ -357,11 +357,11 @@
     "text": "Optimisation\n\nJ = lambda v: J1(v) + 100*J2(v)\npstar = opt.minimize(J,np.array([700]))\npstar\n\n  message: Optimization terminated successfully.\n  success: True\n   status: 0\n      fun: 150.00000000258154\n        x: [ 1.000e+03]\n      nit: 6\n      jac: [-1.907e-06]\n hess_inv: [[ 3.307e+03]]\n     nfev: 22\n     njev: 11"
   },
   {
-    "objectID": "opt/opt_6_Example.html#sensitivity-analysis",
-    "href": "opt/opt_6_Example.html#sensitivity-analysis",
+    "objectID": "opt/opt_6_Example.html#review-of-modelling",
+    "href": "opt/opt_6_Example.html#review-of-modelling",
     "title": "TTB948 Engineering Analysis and Optimisation",
-    "section": "Sensitivity analysis",
-    "text": "Sensitivity analysis\nAgain, we can vary the cost to explore different relationships. In this case, we are interested in the best speed depending on the time cost.\n\ntime_costs = np.linspace(10, 100, 100)\noptimal_speeds = []\n\n# Calculate optimal speed for each time cost\nfor c_time in time_costs:\n    # Define the objective function with the specific time cost\n    J_temp = lambda v: J1(v) + c_time * J2(v)\n    # Minimize starting from a reasonable guess (e.g., 700 km/h)\n    res = opt.minimize(J_temp, np.array([700.0]))\n    optimal_speeds.append(res.x[0])\n\n# Plot the relationship between time cost and optimal speed\nplt.figure(figsize=(9, 6))\nplt.plot(time_costs, optimal_speeds, 'b-', linewidth=2.5)\nplt.xlabel(\"Time Cost (£/h)\")\nplt.ylabel(\"Optimal Speed $v^*$ (km/h)\")\nplt.title(\"Optimal Speed as a Function of Time Cost\")\nplt.grid(True, linestyle='--', alpha=0.7)\nplt.show()"
+    "section": "Review of Modelling",
+    "text": "Review of Modelling\n\nFormulating the Problem (From Geometry to Math)\nKey Takeaway: Every physical dimension you keep adds a mesh axis; adding time adds one more (\\(N + 1\\)).\n\n\n\n\n\n\n\n\n\nTotal Dim.\nStatic / Steady-State (+0)\nDynamic / Transient (+1)\nResulting Math\n\n\n\n\n0D\n0D Static (Lumped balance)\n—\nAlgebraic (\\(Ax = b\\))\n\n\n1D\n1D Static (Beams, pipes)\n0D Dynamic (Lumped thermal/ODE)\n1D ODEs\n\n\n2D\n2D Static (Cross-sections, shells)\n1D Dynamic (Wave/pipe flow)\n2D PDEs\n\n\n3D\n3D Static (Full CAD geometry)\n2D Dynamic (Surface/shell transients)\n3D PDEs\n\n\n4D\n—\n3D Dynamic (Full transient 3D)\n4D PDEs"
   },
   {
     "objectID": "opt/opt_6_Example.html#conclusion",

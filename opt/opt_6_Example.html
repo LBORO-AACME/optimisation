@@ -1187,13 +1187,15 @@ The above exception was the direct cause of the following exception:
 <p><strong>Key Takeaway:</strong> Dimensionality sets your memory footprint;<br>computational complexity also depends on the nature of the problem.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Total Dim.</th>
+<th style="text-align: left;">Math</th>
 <th style="text-align: left;">Easy Approach</th>
 <th style="text-align: left;">Advanced Approach</th>
 </tr>
@@ -1201,26 +1203,31 @@ The above exception was the direct cause of the following exception:
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>0</strong></td>
+<td style="text-align: left;">Algebraic</td>
 <td style="text-align: left;">Evaluation</td>
 <td style="text-align: left;">Root Solving <code>fsolve</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;">ODEs</td>
 <td style="text-align: left;">Initial Value Problems<br> (IVP) <code>solve_ivp</code></td>
 <td style="text-align: left;">Boundary Value Problems <br> (BVP) <code>solve_bvp</code>, Stiff ODEs</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;">2D PDEs</td>
 <td style="text-align: left;">FDM, FEA <code>py-pde</code></td>
 <td style="text-align: left;">Discontinuities</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>3</strong></td>
+<td style="text-align: left;">3D PDEs</td>
 <td style="text-align: left;">FDM, FEA</td>
 <td style="text-align: left;">rare</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>4</strong></td>
+<td style="text-align: left;">4D PDEs</td>
 <td style="text-align: left;">FDM<br>FEA</td>
 <td style="text-align: left;">CFD with turbulence<br>phase change<br>plastic deformation</td>
 </tr>

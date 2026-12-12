@@ -1149,34 +1149,34 @@ The above exception was the direct cause of the following exception:
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong>0D</strong></td>
-<td style="text-align: left;"><strong>0D Static</strong> <em>(Lumped balance)</em></td>
+<td style="text-align: left;"><strong>0</strong></td>
+<td style="text-align: left;"><strong>0D</strong> Lumped parameters</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><strong>Algebraic</strong> (<span class="math inline">\(Ax = b\)</span>)</td>
+<td style="text-align: left;">Algebraic: <span class="math inline">\(f(x)\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>1D</strong></td>
-<td style="text-align: left;"><strong>1D Static</strong> <em>(Beams, pipes)</em></td>
-<td style="text-align: left;"><strong>0D Dynamic</strong> <em>(Lumped thermal/ODE)</em></td>
-<td style="text-align: left;"><strong>1D ODEs</strong></td>
+<td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>1D</strong> Beams, pipes</td>
+<td style="text-align: left;"><strong>0D</strong> Lumped dynamics</td>
+<td style="text-align: left;">1D ODEs</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>2D</strong></td>
-<td style="text-align: left;"><strong>2D Static</strong> <em>(Cross-sections, shells)</em></td>
-<td style="text-align: left;"><strong>1D Dynamic</strong> <em>(Wave/pipe flow)</em></td>
-<td style="text-align: left;"><strong>2D PDEs</strong></td>
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>2D</strong> Cross-sections</td>
+<td style="text-align: left;"><strong>1D</strong> Wave guides</td>
+<td style="text-align: left;">2D PDEs</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>3D</strong></td>
-<td style="text-align: left;"><strong>3D Static</strong> <em>(Full CAD geometry)</em></td>
-<td style="text-align: left;"><strong>2D Dynamic</strong> <em>(Surface/shell transients)</em></td>
-<td style="text-align: left;"><strong>3D PDEs</strong></td>
+<td style="text-align: left;"><strong>3</strong></td>
+<td style="text-align: left;"><strong>3D</strong> Full CAD geometry</td>
+<td style="text-align: left;"><strong>2D</strong> rare</td>
+<td style="text-align: left;">3D PDEs</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>4D</strong></td>
+<td style="text-align: left;"><strong>4</strong></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><strong>3D Dynamic</strong> <em>(Full transient 3D)</em></td>
-<td style="text-align: left;"><strong>4D PDEs</strong></td>
+<td style="text-align: left;"><strong>3D</strong> Full transient 3D</td>
+<td style="text-align: left;">4D PDEs</td>
 </tr>
 </tbody>
 </table>
@@ -1194,35 +1194,35 @@ The above exception was the direct cause of the following exception:
 <thead>
 <tr class="header">
 <th style="text-align: left;">Total Dim.</th>
-<th style="text-align: left;">Easy / Marching &amp; Linear <em>(Fast, predictable convergence)</em></th>
-<th style="text-align: left;">Hard / Coupled &amp; Non-Linear <em>(Iterative, stiff, or chaotic)</em></th>
+<th style="text-align: left;">Easy Approach</th>
+<th style="text-align: left;">Advanced Approach</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>0</strong></td>
-<td style="text-align: left;"><strong>[0D Static]</strong> Lumped Physical Models <br> Regression Models</td>
-<td style="text-align: left;"></td>
+<td style="text-align: left;">Evaluation</td>
+<td style="text-align: left;">Root Solving ‘fsolve’</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>1</strong></td>
-<td style="text-align: left;"><strong>[1D Static]</strong> Initial Value Problems (IVP)<br><strong>[0D Dynamic]</strong> Non-stiff smooth ODEs</td>
-<td style="text-align: left;"><strong>[1D Static]</strong> Boundary Value Problems (BVP)<br><strong>[0D Dynamic]</strong> Stiff ODEs (multi-timescale)</td>
+<td style="text-align: left;">Initial Value Problems (IVP) <br> ‘solve_ivp’</td>
+<td style="text-align: left;">Boundary Value Problems (BVP)<br> Stiff ODEs</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>2</strong></td>
-<td style="text-align: left;"><strong>[2D Static]</strong> Linear diffusion / elasticity<br><strong>[1D Dynamic]</strong> Linear wave propagation</td>
-<td style="text-align: left;"><strong>[2D Static]</strong> Non-linear contact / separation<br><strong>[1D Dynamic]</strong> Shocks &amp; water hammer</td>
+<td style="text-align: left;">Linear diffusion / elasticity / <br> wave propaganiot</td>
+<td style="text-align: left;">Contacts, shocks, <br> discontinuities</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>3</strong></td>
-<td style="text-align: left;"><strong>[3D Static]</strong> Linear FEA / Laminar CFD<br><strong>[2D Dynamic]</strong> Unsteady laminar / Modal</td>
-<td style="text-align: left;"><strong>[3D Static]</strong> Steady RANS turbulence / Plasticity<br><strong>[2D Dynamic]</strong> 2D turbulence / Phase change</td>
+<td style="text-align: left;">Linear FEA</td>
+<td style="text-align: left;">rare</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>4</strong></td>
-<td style="text-align: left;"><strong>[3D Dynamic]</strong> Unsteady laminar / Acoustics</td>
-<td style="text-align: left;"><strong>[3D Dynamic]</strong> Scale-resolving turbulence (LES/DNS) / FSI</td>
+<td style="text-align: left;">Wave propagation <br> dynamic FEA</td>
+<td style="text-align: left;">CFD with turbulence<br>phase change</td>
 </tr>
 </tbody>
 </table>

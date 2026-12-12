@@ -1129,9 +1129,9 @@ The above exception was the direct cause of the following exception:
 </section>
 <section id="review-of-modelling" class="level2">
 <h2 class="anchored" data-anchor-id="review-of-modelling">Review of Modelling</h2>
-<section id="formulating-the-problem-from-geometry-to-math" class="level3">
-<h3 class="anchored" data-anchor-id="formulating-the-problem-from-geometry-to-math">Formulating the Problem (From Geometry to Math)</h3>
-<p><strong>Key Takeaway:</strong> Every physical dimension you keep adds a mesh axis; adding time adds one more (<span class="math inline">\(N + 1\)</span>).</p>
+<section id="modelling-1-formulating-the-problem" class="level3">
+<h3 class="anchored" data-anchor-id="modelling-1-formulating-the-problem">Modelling 1: Formulating the Problem</h3>
+<p><strong>Key Takeaway:</strong> Every physical dimension you keep adds a mesh axis; <br>adding time adds one more (<span class="math inline">\(N + 1\)</span>).</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -1182,9 +1182,9 @@ The above exception was the direct cause of the following exception:
 </table>
 </section>
 </section>
-<section id="slide-2-solving-the-problem-solver-complexity" class="level1">
-<h1>Slide 2: Solving the Problem (Solver Complexity)</h1>
-<p><strong>Key Takeaway:</strong> Dimensionality sets your memory footprint; non-linearity and boundary coupling set your solver pain.</p>
+<section id="modelling-2-solving-the-problem" class="level1">
+<h1>Modelling 2: Solving the Problem</h1>
+<p><strong>Key Takeaway:</strong> Dimensionality sets your memory footprint;<br>computational complexity also depends on the nature of the problem.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1202,27 +1202,27 @@ The above exception was the direct cause of the following exception:
 <tr class="odd">
 <td style="text-align: left;"><strong>0</strong></td>
 <td style="text-align: left;">Evaluation</td>
-<td style="text-align: left;">Root Solving ‘fsolve’</td>
+<td style="text-align: left;">Root Solving <code>fsolve</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>1</strong></td>
-<td style="text-align: left;">Initial Value Problems (IVP) <br> ‘solve_ivp’</td>
-<td style="text-align: left;">Boundary Value Problems (BVP)<br> Stiff ODEs</td>
+<td style="text-align: left;">Initial Value Problems<br> (IVP) <code>solve_ivp</code></td>
+<td style="text-align: left;">Boundary Value Problems <br> (BVP) <code>solve_bvp</code>, Stiff ODEs</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>2</strong></td>
-<td style="text-align: left;">Linear diffusion / elasticity / <br> wave propaganiot</td>
-<td style="text-align: left;">Contacts, shocks, <br> discontinuities</td>
+<td style="text-align: left;">FDM, FEA <code>py-pde</code></td>
+<td style="text-align: left;">Discontinuities</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>3</strong></td>
-<td style="text-align: left;">Linear FEA</td>
+<td style="text-align: left;">FDM, FEA</td>
 <td style="text-align: left;">rare</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>4</strong></td>
-<td style="text-align: left;">Wave propagation <br> dynamic FEA</td>
-<td style="text-align: left;">CFD with turbulence<br>phase change</td>
+<td style="text-align: left;">FDM<br>FEA</td>
+<td style="text-align: left;">CFD with turbulence<br>phase change<br>plastic deformation</td>
 </tr>
 </tbody>
 </table>

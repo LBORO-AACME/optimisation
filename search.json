@@ -361,7 +361,7 @@
     "href": "opt/opt_6_Example.html#review-of-modelling",
     "title": "TTB948 Engineering Analysis and Optimisation",
     "section": "Review of Modelling",
-    "text": "Review of Modelling\n\nFormulating the Problem (From Geometry to Math)\nKey Takeaway: Every physical dimension you keep adds a mesh axis; adding time adds one more (\\(N + 1\\)).\n\n\n\n\n\n\n\n\n\nTotal Dim.\nStatic / Steady-State (+0)\nDynamic / Transient (+1)\nResulting Math\n\n\n\n\n0\n0D Lumped parameters\n—\nAlgebraic: \\(f(x)\\)\n\n\n1\n1D Beams, pipes\n0D Lumped dynamics\n1D ODEs\n\n\n2\n2D Cross-sections\n1D Wave guides\n2D PDEs\n\n\n3\n3D Full CAD geometry\n2D rare\n3D PDEs\n\n\n4\n—\n3D Full transient 3D\n4D PDEs"
+    "text": "Review of Modelling\n\nModelling 1: Formulating the Problem\nKey Takeaway: Every physical dimension you keep adds a mesh axis; adding time adds one more (\\(N + 1\\)).\n\n\n\n\n\n\n\n\n\nTotal Dim.\nStatic / Steady-State (+0)\nDynamic / Transient (+1)\nResulting Math\n\n\n\n\n0\n0D Lumped parameters\n—\nAlgebraic: \\(f(x)\\)\n\n\n1\n1D Beams, pipes\n0D Lumped dynamics\n1D ODEs\n\n\n2\n2D Cross-sections\n1D Wave guides\n2D PDEs\n\n\n3\n3D Full CAD geometry\n2D rare\n3D PDEs\n\n\n4\n—\n3D Full transient 3D\n4D PDEs"
   },
   {
     "objectID": "opt/opt_6_Example.html#conclusion",
